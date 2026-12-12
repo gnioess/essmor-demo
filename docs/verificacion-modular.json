@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "checks": 3020,
+  "groups": [
+    {
+      "name": "Export inventory and independent file hashes",
+      "checks": 244,
+      "ok": true
+    },
+    {
+      "name": "All actual HTML attributes, native navigation, fragments and CSS resources",
+      "checks": 1224,
+      "ok": true
+    },
+    {
+      "name": "Runtime resolver under file, server root and hosted subfolders",
+      "checks": 1480,
+      "ok": true
+    },
+    {
+      "name": "Demo source, canonical datasets and downloadable workbook integrity",
+      "checks": 50,
+      "ok": true
+    },
+    {
+      "name": "Small initial document and separation of applications",
+      "checks": 11,
+      "ok": true
+    },
+    {
+      "name": "Rewriter edge cases: raw scripts, query/hash and folder destinations",
+      "checks": 11,
+      "ok": true
+    }
+  ],
+  "output": "/workspace/scratch/482a65362f77/essmor-work/modular",
+  "stats": {
+    "htmlFiles": 15,
+    "demos": 4,
+    "localReferences": 320,
+    "externalReferences": 90,
+    "nativeLinks": 256,
+    "runtimeCases": 455,
+    "copiedResources": 25,
+    "preservedScriptBlocks": 26,
+    "integralHtmlBytes": 15206743,
+    "entryReductionVsIntegralPct": 99.46676944563343,
+    "entryHtmlBytes": 81087,
+    "sourceBuildBytes": 11450772,
+    "exportedResourceBytes": 11461378
+  },
+  "findings": [],
+  "scope": "Actual emitted HTML and resource files; file resolver executed in Node VM under file: and HTTP(S) paths, including nested hosting folders. No browser, preview server, network or visual/performance certification.",
+  "limitations": [
+    "Initial HTML size is measured; rendering time, GPU load and frame rate are not measured.",
+    "Existing Pyodide/operational PDF CDN dependencies are preserved; no new dependency is introduced by modular navigation."
+  ]
+}

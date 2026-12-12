@@ -1,0 +1,48 @@
+# Cloudflare Pages headers for essmor.com
+#
+# Cache policy: HTML, /assets/* (CSS, JS) and /demos/*.html keep Cloudflare's default
+# "Cache-Control: public, max-age=0, must-revalidate" plus ETag. Browsers revalidate on every
+# visit (304 when unchanged), so a new deploy is visible at once without purging any cache.
+# Do not add Cache-Control to /* or to a parent of the rules below: Pages joins repeated
+# headers with a comma, which would produce conflicting directives.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'
+
+# Images and the social card: short cache, refreshed in the background.
+/img/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# Self-hosted fonts carry a content hash in their file name: cache them for a year.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Encrypted private section: never indexed, always revalidated so a new password takes effect at once.
+/data/desarrollo.enc.json
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+
+/data/lab.enc.json
+  X-Robots-Tag: noindex
+  Cache-Control: no-store
+
+# Synthetic Excel downloads change rarely.
+/demos/datos/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+# SEO: the interactive demos are applications embedded in the case pages; the case pages
+# are the indexable content, so the demo files themselves stay out of search results.
+/demos/*
+  X-Robots-Tag: noindex
+
+# SEO: keep the *.pages.dev preview hosts out of search results (only essmor.com is indexed).
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

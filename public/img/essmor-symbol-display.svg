@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="essmor-infinity" width="48" height="48" viewBox="0 0 120 120" color="#13263a" fill="none" aria-hidden="true" focusable="false">
+<g class="brand-symbol-geometry" fill="none">
+  <g class="brand-grid" stroke="currentColor" stroke-width="0.9" opacity="0.42"><rect class="brand-cell" style="--i:0" x="7" y="27.24" width="65.51" height="65.51"/><rect class="brand-cell" style="--i:1" x="72.51" y="27.24" width="40.49" height="40.49"/><rect class="brand-cell" style="--i:2" x="87.98" y="67.73" width="25.02" height="25.02"/><rect class="brand-cell" style="--i:3" x="72.51" y="77.29" width="15.47" height="15.47"/><rect class="brand-cell" style="--i:4" x="72.51" y="67.73" width="9.56" height="9.56"/><rect class="brand-cell" style="--i:5" x="82.07" y="67.73" width="5.91" height="5.91"/></g>
+  <path class="brand-spiral" style="--len:246" d="M7 92.76A65.51 65.51 0 0 1 72.51 27.24A40.49 40.49 0 0 1 113 67.73A25.02 25.02 0 0 1 87.98 92.76A15.47 15.47 0 0 1 72.51 77.29A9.56 9.56 0 0 1 82.07 67.73" stroke="#d8b878" stroke-width="1.54" stroke-linecap="round"/>
+  <circle class="brand-focus" cx="82.07" cy="67.73" r="2.4" fill="#d8b878"/>
+</g></svg>

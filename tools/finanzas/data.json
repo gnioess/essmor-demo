@@ -1,0 +1,767 @@
+{
+  "schemaVersion": 1,
+  "meta": {
+    "title": "Finanzas industriales",
+    "titleEn": "Industrial finance",
+    "company": "ESS",
+    "synthetic": true,
+    "currency": "CLP",
+    "unit": "MMCLP",
+    "unitLabel": "Millones de pesos chilenos",
+    "unitLabelEn": "Millions of Chilean pesos",
+    "periodStart": "2026-01",
+    "periodEnd": "2026-09",
+    "cutoff": "2026-10-09",
+    "taxRate": 0.25,
+    "source": "Caso de demostración creado para ESSMOR; cifras financieras sintéticas, sin conexión a un ERP.",
+    "sourceEn": "Demonstration case created for ESSMOR; synthetic financial figures with no ERP connection.",
+    "relationship": "Contexto industrial inspirado en ESS. Los valores no se derivan de los datos reales ni del conjunto operativo de la planta.",
+    "relationshipEn": "Industrial context inspired by ESS. Figures are not derived from real records or the plant operations dataset.",
+    "actualLabel": "Realizado simulado",
+    "actualLabelEn": "Simulated actual",
+    "budgetLabel": "Presupuesto simulado",
+    "budgetLabelEn": "Simulated budget",
+    "priceBasis": "Gestión: precios nominales sintéticos por mes. Proyecto: precios reales constantes y descuento real.",
+    "priceBasisEn": "Management: synthetic nominal prices by month. Project: constant real prices and a real discount rate.",
+    "projectTitle": "Optimización de clasificación y secado",
+    "projectTitleEn": "Sorting and drying optimisation"
+  },
+  "taxRate": 0.25,
+  "openingBalances": {
+    "cash": 190,
+    "receivables": 480,
+    "inventory": 365,
+    "payables": 275,
+    "debt": 620
+  },
+  "families": [
+    {
+      "id": "estructural",
+      "name": "Madera estructural",
+      "nameEn": "Structural timber",
+      "color": "#62c8b1",
+      "unit": "m³"
+    },
+    {
+      "id": "dimensionada",
+      "name": "Madera dimensionada",
+      "nameEn": "Dimensioned timber",
+      "color": "#d4a675",
+      "unit": "m³"
+    },
+    {
+      "id": "terminados",
+      "name": "Productos terminados",
+      "nameEn": "Finished products",
+      "color": "#8d9bd5",
+      "unit": "m³"
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2026-01",
+      "actual": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 930,
+            "unitPrice": 0.244,
+            "unitCost": 0.151
+          },
+          {
+            "id": "dimensionada",
+            "volume": 610,
+            "unitPrice": 0.313,
+            "unitCost": 0.192
+          },
+          {
+            "id": "terminados",
+            "volume": 235,
+            "unitPrice": 0.516,
+            "unitCost": 0.321
+          }
+        ],
+        "opex": 109,
+        "depreciation": 22,
+        "interest": 6.5
+      },
+      "budget": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 960,
+            "unitPrice": 0.246,
+            "unitCost": 0.152
+          },
+          {
+            "id": "dimensionada",
+            "volume": 620,
+            "unitPrice": 0.316,
+            "unitCost": 0.194
+          },
+          {
+            "id": "terminados",
+            "volume": 240,
+            "unitPrice": 0.52,
+            "unitCost": 0.323
+          }
+        ],
+        "opex": 110,
+        "depreciation": 22,
+        "interest": 6.5
+      },
+      "cash": {
+        "receivables": 495,
+        "inventory": 373,
+        "payables": 282,
+        "capex": 18,
+        "assetDisposals": 0,
+        "debtDraw": 0,
+        "principalRepayment": 12,
+        "dividends": 0
+      }
+    },
+    {
+      "month": "2026-02",
+      "actual": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 960,
+            "unitPrice": 0.242,
+            "unitCost": 0.152
+          },
+          {
+            "id": "dimensionada",
+            "volume": 620,
+            "unitPrice": 0.314,
+            "unitCost": 0.194
+          },
+          {
+            "id": "terminados",
+            "volume": 250,
+            "unitPrice": 0.518,
+            "unitCost": 0.324
+          }
+        ],
+        "opex": 110,
+        "depreciation": 22,
+        "interest": 6.4
+      },
+      "budget": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 970,
+            "unitPrice": 0.246,
+            "unitCost": 0.152
+          },
+          {
+            "id": "dimensionada",
+            "volume": 640,
+            "unitPrice": 0.317,
+            "unitCost": 0.194
+          },
+          {
+            "id": "terminados",
+            "volume": 250,
+            "unitPrice": 0.522,
+            "unitCost": 0.324
+          }
+        ],
+        "opex": 111,
+        "depreciation": 22,
+        "interest": 6.4
+      },
+      "cash": {
+        "receivables": 502,
+        "inventory": 370,
+        "payables": 290,
+        "capex": 26,
+        "assetDisposals": 0,
+        "debtDraw": 0,
+        "principalRepayment": 12,
+        "dividends": 0
+      }
+    },
+    {
+      "month": "2026-03",
+      "actual": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 980,
+            "unitPrice": 0.241,
+            "unitCost": 0.154
+          },
+          {
+            "id": "dimensionada",
+            "volume": 650,
+            "unitPrice": 0.312,
+            "unitCost": 0.196
+          },
+          {
+            "id": "terminados",
+            "volume": 245,
+            "unitPrice": 0.515,
+            "unitCost": 0.329
+          }
+        ],
+        "opex": 113,
+        "depreciation": 22.5,
+        "interest": 6.3
+      },
+      "budget": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1000,
+            "unitPrice": 0.247,
+            "unitCost": 0.153
+          },
+          {
+            "id": "dimensionada",
+            "volume": 660,
+            "unitPrice": 0.318,
+            "unitCost": 0.195
+          },
+          {
+            "id": "terminados",
+            "volume": 265,
+            "unitPrice": 0.524,
+            "unitCost": 0.325
+          }
+        ],
+        "opex": 114,
+        "depreciation": 22,
+        "interest": 6.3
+      },
+      "cash": {
+        "receivables": 519,
+        "inventory": 389,
+        "payables": 294,
+        "capex": 22,
+        "assetDisposals": 0,
+        "debtDraw": 0,
+        "principalRepayment": 12,
+        "dividends": 35
+      }
+    },
+    {
+      "month": "2026-04",
+      "actual": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1020,
+            "unitPrice": 0.245,
+            "unitCost": 0.153
+          },
+          {
+            "id": "dimensionada",
+            "volume": 665,
+            "unitPrice": 0.317,
+            "unitCost": 0.194
+          },
+          {
+            "id": "terminados",
+            "volume": 260,
+            "unitPrice": 0.524,
+            "unitCost": 0.325
+          }
+        ],
+        "opex": 114,
+        "depreciation": 22.5,
+        "interest": 6.8
+      },
+      "budget": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1020,
+            "unitPrice": 0.247,
+            "unitCost": 0.153
+          },
+          {
+            "id": "dimensionada",
+            "volume": 670,
+            "unitPrice": 0.319,
+            "unitCost": 0.195
+          },
+          {
+            "id": "terminados",
+            "volume": 270,
+            "unitPrice": 0.526,
+            "unitCost": 0.326
+          }
+        ],
+        "opex": 115,
+        "depreciation": 23,
+        "interest": 6.7
+      },
+      "cash": {
+        "receivables": 526,
+        "inventory": 383,
+        "payables": 305,
+        "capex": 85,
+        "assetDisposals": 0,
+        "debtDraw": 70,
+        "principalRepayment": 12,
+        "dividends": 0
+      }
+    },
+    {
+      "month": "2026-05",
+      "actual": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1050,
+            "unitPrice": 0.247,
+            "unitCost": 0.151
+          },
+          {
+            "id": "dimensionada",
+            "volume": 680,
+            "unitPrice": 0.319,
+            "unitCost": 0.191
+          },
+          {
+            "id": "terminados",
+            "volume": 275,
+            "unitPrice": 0.53,
+            "unitCost": 0.319
+          }
+        ],
+        "opex": 116,
+        "depreciation": 23,
+        "interest": 7.1
+      },
+      "budget": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1040,
+            "unitPrice": 0.248,
+            "unitCost": 0.153
+          },
+          {
+            "id": "dimensionada",
+            "volume": 690,
+            "unitPrice": 0.32,
+            "unitCost": 0.195
+          },
+          {
+            "id": "terminados",
+            "volume": 285,
+            "unitPrice": 0.528,
+            "unitCost": 0.326
+          }
+        ],
+        "opex": 117,
+        "depreciation": 23,
+        "interest": 7
+      },
+      "cash": {
+        "receivables": 535,
+        "inventory": 391,
+        "payables": 312,
+        "capex": 24,
+        "assetDisposals": 0,
+        "debtDraw": 0,
+        "principalRepayment": 14,
+        "dividends": 0
+      }
+    },
+    {
+      "month": "2026-06",
+      "actual": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1070,
+            "unitPrice": 0.249,
+            "unitCost": 0.15
+          },
+          {
+            "id": "dimensionada",
+            "volume": 700,
+            "unitPrice": 0.32,
+            "unitCost": 0.193
+          },
+          {
+            "id": "terminados",
+            "volume": 280,
+            "unitPrice": 0.534,
+            "unitCost": 0.316
+          }
+        ],
+        "opex": 119,
+        "depreciation": 23,
+        "interest": 7.0
+      },
+      "budget": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1060,
+            "unitPrice": 0.248,
+            "unitCost": 0.153
+          },
+          {
+            "id": "dimensionada",
+            "volume": 700,
+            "unitPrice": 0.321,
+            "unitCost": 0.195
+          },
+          {
+            "id": "terminados",
+            "volume": 290,
+            "unitPrice": 0.531,
+            "unitCost": 0.327
+          }
+        ],
+        "opex": 119,
+        "depreciation": 23,
+        "interest": 6.9
+      },
+      "cash": {
+        "receivables": 543,
+        "inventory": 400,
+        "payables": 319,
+        "capex": 35,
+        "assetDisposals": 0,
+        "debtDraw": 0,
+        "principalRepayment": 14,
+        "dividends": 35
+      }
+    },
+    {
+      "month": "2026-07",
+      "actual": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1090,
+            "unitPrice": 0.25,
+            "unitCost": 0.152
+          },
+          {
+            "id": "dimensionada",
+            "volume": 690,
+            "unitPrice": 0.322,
+            "unitCost": 0.19
+          },
+          {
+            "id": "terminados",
+            "volume": 295,
+            "unitPrice": 0.541,
+            "unitCost": 0.32
+          }
+        ],
+        "opex": 122,
+        "depreciation": 23.5,
+        "interest": 6.9
+      },
+      "budget": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1080,
+            "unitPrice": 0.249,
+            "unitCost": 0.153
+          },
+          {
+            "id": "dimensionada",
+            "volume": 710,
+            "unitPrice": 0.322,
+            "unitCost": 0.195
+          },
+          {
+            "id": "terminados",
+            "volume": 300,
+            "unitPrice": 0.534,
+            "unitCost": 0.328
+          }
+        ],
+        "opex": 121,
+        "depreciation": 23.5,
+        "interest": 6.8
+      },
+      "cash": {
+        "receivables": 564,
+        "inventory": 405,
+        "payables": 325,
+        "capex": 30,
+        "assetDisposals": 0,
+        "debtDraw": 0,
+        "principalRepayment": 14,
+        "dividends": 0
+      }
+    },
+    {
+      "month": "2026-08",
+      "actual": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1120,
+            "unitPrice": 0.253,
+            "unitCost": 0.149
+          },
+          {
+            "id": "dimensionada",
+            "volume": 725,
+            "unitPrice": 0.324,
+            "unitCost": 0.192
+          },
+          {
+            "id": "terminados",
+            "volume": 305,
+            "unitPrice": 0.545,
+            "unitCost": 0.315
+          }
+        ],
+        "opex": 122,
+        "depreciation": 24,
+        "interest": 6.8
+      },
+      "budget": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1100,
+            "unitPrice": 0.25,
+            "unitCost": 0.154
+          },
+          {
+            "id": "dimensionada",
+            "volume": 730,
+            "unitPrice": 0.323,
+            "unitCost": 0.196
+          },
+          {
+            "id": "terminados",
+            "volume": 310,
+            "unitPrice": 0.537,
+            "unitCost": 0.329
+          }
+        ],
+        "opex": 123,
+        "depreciation": 23.5,
+        "interest": 6.7
+      },
+      "cash": {
+        "receivables": 579,
+        "inventory": 408,
+        "payables": 328,
+        "capex": 20,
+        "assetDisposals": 0,
+        "debtDraw": 0,
+        "principalRepayment": 14,
+        "dividends": 0
+      }
+    },
+    {
+      "month": "2026-09",
+      "actual": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1140,
+            "unitPrice": 0.254,
+            "unitCost": 0.148
+          },
+          {
+            "id": "dimensionada",
+            "volume": 740,
+            "unitPrice": 0.326,
+            "unitCost": 0.189
+          },
+          {
+            "id": "terminados",
+            "volume": 320,
+            "unitPrice": 0.552,
+            "unitCost": 0.312
+          }
+        ],
+        "opex": 126,
+        "depreciation": 24,
+        "interest": 6.7
+      },
+      "budget": {
+        "families": [
+          {
+            "id": "estructural",
+            "volume": 1120,
+            "unitPrice": 0.251,
+            "unitCost": 0.154
+          },
+          {
+            "id": "dimensionada",
+            "volume": 750,
+            "unitPrice": 0.324,
+            "unitCost": 0.196
+          },
+          {
+            "id": "terminados",
+            "volume": 320,
+            "unitPrice": 0.54,
+            "unitCost": 0.33
+          }
+        ],
+        "opex": 125,
+        "depreciation": 24,
+        "interest": 6.6
+      },
+      "cash": {
+        "receivables": 598,
+        "inventory": 414,
+        "payables": 333,
+        "capex": 45,
+        "assetDisposals": 0,
+        "debtDraw": 0,
+        "principalRepayment": 14,
+        "dividends": 40
+      }
+    }
+  ],
+  "projectDefault": {
+    "capex": 420,
+    "savings": 162,
+    "incrementalOpex": 28,
+    "years": 6,
+    "discountRate": 0.12,
+    "taxRate": 0.25,
+    "residual": 42,
+    "workingCapital": 24,
+    "savingsGrowth": 0.01
+  },
+  "projectPresets": [
+    {
+      "id": "prudente",
+      "label": "Prudente",
+      "labelEn": "Cautious",
+      "description": "Mayor inversión y menor ahorro; sin crecimiento de eficiencia.",
+      "descriptionEn": "Higher investment and lower savings; no efficiency growth.",
+      "params": {
+        "capex": 462,
+        "savings": 137.7,
+        "incrementalOpex": 30.8,
+        "years": 6,
+        "discountRate": 0.14,
+        "taxRate": 0.25,
+        "residual": 33.6,
+        "workingCapital": 27.6,
+        "savingsGrowth": 0
+      }
+    },
+    {
+      "id": "base",
+      "label": "Base",
+      "labelEn": "Base",
+      "description": "Supuesto central ilustrativo; mejora real anual de ahorro de 1 %.",
+      "descriptionEn": "Illustrative central assumption; 1% annual real savings improvement.",
+      "params": {
+        "capex": 420,
+        "savings": 162,
+        "incrementalOpex": 28,
+        "years": 6,
+        "discountRate": 0.12,
+        "taxRate": 0.25,
+        "residual": 42,
+        "workingCapital": 24,
+        "savingsGrowth": 0.01
+      }
+    },
+    {
+      "id": "impulso",
+      "label": "Impulso",
+      "labelEn": "Upside",
+      "description": "Menor CAPEX, mayor ahorro y mejora real de eficiencia de 2 %.",
+      "descriptionEn": "Lower CAPEX, higher savings and 2% real efficiency improvement.",
+      "params": {
+        "capex": 399,
+        "savings": 186.3,
+        "incrementalOpex": 26.6,
+        "years": 6,
+        "discountRate": 0.1,
+        "taxRate": 0.25,
+        "residual": 46.2,
+        "workingCapital": 22.8,
+        "savingsGrowth": 0.02
+      }
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "synthetic",
+      "title": "Demostración, no información de una empresa real",
+      "titleEn": "Demonstration, not real company information",
+      "text": "Enero a septiembre de 2026 son meses cerrados de un caso sintético. Octubre no contiene ejecución financiera. Corte informativo: 9 de octubre de 2026.",
+      "textEn": "January–September 2026 are closed months in a synthetic case. October has no actual financial execution. Information cutoff: 9 October 2026."
+    },
+    {
+      "id": "contribution",
+      "title": "Contribución por familia",
+      "titleEn": "Contribution by family",
+      "text": "Ventas menos costes variables; los gastos fijos se presentan como OPEX común y no se distribuyen artificialmente a productos. La contribución no es utilidad neta.",
+      "textEn": "Revenue less variable costs; shared fixed expenses are presented as OPEX and are not arbitrarily allocated to products. Contribution is not net profit."
+    },
+    {
+      "id": "cash",
+      "title": "Caja conciliada y capital de trabajo explícito",
+      "titleEn": "Reconciled cash and explicit working capital",
+      "text": "La caja inicial y final se concilian con operación, inversión y financiación. Cuentas por cobrar, inventario y proveedores son saldos al cierre; sus variaciones ajustan la caja operativa.",
+      "textEn": "Opening and closing cash reconcile with operating, investing and financing flows. Receivables, inventory and payables are closing balances; their changes adjust operating cash."
+    },
+    {
+      "id": "interest",
+      "title": "Intereses pagados en operación",
+      "titleEn": "Interest paid within operations",
+      "text": "Se supone pago de intereses e impuesto en el mismo mes del gasto. El interés ya está restado del resultado y de la caja operativa. Financiación incluye deuda nueva, principal y dividendos. No se afirma cumplimiento normativo.",
+      "textEn": "Interest and tax are assumed paid in the expense month. Interest is already deducted from profit and operating cash. Financing includes new debt, principal and dividends. No regulatory compliance claim is made."
+    },
+    {
+      "id": "tax",
+      "title": "Impuesto ilustrativo de 25 %",
+      "titleEn": "Illustrative 25% tax rate",
+      "text": "Supuesto pedagógico, no tasa legal ni recomendación tributaria. Se aplica por mes a resultado antes de impuesto positivo, sin devolución, arrastre de pérdidas, IVA ni impuestos diferidos.",
+      "textEn": "Educational assumption, not a statutory rate or tax recommendation. Applied each month to positive pretax profit, without refunds, loss carryforwards, VAT or deferred tax."
+    },
+    {
+      "id": "variance",
+      "title": "Desviación EBITDA sin residuo",
+      "titleEn": "EBITDA variance without a residual",
+      "text": "Volumen se valora al margen unitario de presupuesto; precio y coste unitario se valoran con volumen realizado simulado. Se agrega el ahorro o sobrecoste de OPEX fijo.",
+      "textEn": "Volume is valued at budget unit contribution; price and unit-cost effects use simulated actual volume. Fixed OPEX savings or overspend complete the bridge."
+    },
+    {
+      "id": "project",
+      "title": "Evaluación independiente del proyecto",
+      "titleEn": "Independent project appraisal",
+      "text": "Los supuestos del simulador no alteran retrospectivamente el estado de resultados ni la caja de la demostración. Se evalúa flujo libre incremental sin deuda, en precios y descuento reales.",
+      "textEn": "Simulator assumptions do not retroactively change the demonstration income statement or cash. The project evaluates incremental unlevered free cash flow using real prices and a real discount rate."
+    }
+  ],
+  "sources": [
+    {
+      "id": "npv",
+      "title": "Microsoft · Función VNA / NPV",
+      "url": "https://support.microsoft.com/es-es/excel/functions/npv-function",
+      "purpose": "Momento del desembolso inicial y descuento de flujos periódicos."
+    },
+    {
+      "id": "irr",
+      "title": "Microsoft · Función TIR / IRR",
+      "url": "https://support.microsoft.com/es-es/excel/functions/irr-function",
+      "purpose": "Tasa que anula el VAN de una serie de flujos periódicos."
+    },
+    {
+      "id": "cashflow",
+      "title": "IFRS Foundation · IAS 7",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-7-statement-of-cash-flows/",
+      "purpose": "Referencia conceptual para categorías operación, inversión y financiación; no declaración de conformidad normativa."
+    }
+  ]
+}

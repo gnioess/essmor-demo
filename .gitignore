@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.DS_Store
+tools/.venv/
+tools/out/
+__pycache__/
+entrega/
+__pycache__/
+*.tar.gz
+*.tgz
+validation-results.json
+
+# CV privado: se comparte a solicitud, nunca se publica
+cv/
+
+# Private source for the encrypted Desarrollo section (only the ciphertext is published).
+private/
+
+.agents/
+.claude/
+skills-lock.json

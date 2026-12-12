@@ -1,0 +1,1047 @@
+{
+  "scope": "Isolated Node VM with DOM/WAAPI stand-ins; no browser or visual rendering.",
+  "checks": 260,
+  "failures": 0,
+  "results": [
+    {
+      "contract": "The hero renderer is deferred until the page idle callback.",
+      "passed": true
+    },
+    {
+      "contract": "An early visibility observation cannot bypass the hero idle gate.",
+      "passed": true
+    },
+    {
+      "contract": "The visible hero starts its declared model once the idle gate opens.",
+      "passed": true
+    },
+    {
+      "contract": "Fixture contains the five current process stages.",
+      "passed": true
+    },
+    {
+      "contract": "The emitted connected-process graphic contains five stages.",
+      "passed": true
+    },
+    {
+      "contract": "Initial process state: only the requested native details is open.",
+      "passed": true
+    },
+    {
+      "contract": "Initial process state: summary accessibility states agree.",
+      "passed": true
+    },
+    {
+      "contract": "Initial process state: closed process content is not interactive.",
+      "passed": true
+    },
+    {
+      "contract": "Initial process state: intrinsic height is restored after the transition.",
+      "passed": true
+    },
+    {
+      "contract": "Opening and closing process stages animate concurrently.",
+      "passed": true
+    },
+    {
+      "contract": "The closing subtree becomes non-interactive before visual completion.",
+      "passed": true
+    },
+    {
+      "contract": "Process count follows the selected stage immediately.",
+      "passed": true
+    },
+    {
+      "contract": "The connected-process caption matches the actual selected title.",
+      "passed": true
+    },
+    {
+      "contract": "Rapid changes with a superseded completion: only the requested native details is open.",
+      "passed": true
+    },
+    {
+      "contract": "Rapid changes with a superseded completion: summary accessibility states agree.",
+      "passed": true
+    },
+    {
+      "contract": "Rapid changes with a superseded completion: closed process content is not interactive.",
+      "passed": true
+    },
+    {
+      "contract": "Rapid changes with a superseded completion: intrinsic height is restored after the transition.",
+      "passed": true
+    },
+    {
+      "contract": "Process graphic retains the latest request after rapid changes.",
+      "passed": true
+    },
+    {
+      "contract": "Reversing an accordion transition begins at its currently displayed height.",
+      "passed": true
+    },
+    {
+      "contract": "Reversed process transition: only the requested native details is open.",
+      "passed": true
+    },
+    {
+      "contract": "Reversed process transition: summary accessibility states agree.",
+      "passed": true
+    },
+    {
+      "contract": "Reversed process transition: closed process content is not interactive.",
+      "passed": true
+    },
+    {
+      "contract": "Reversed process transition: intrinsic height is restored after the transition.",
+      "passed": true
+    },
+    {
+      "contract": "Collapsing the last open stage: only the requested native details is open.",
+      "passed": true
+    },
+    {
+      "contract": "Collapsing the last open stage: summary accessibility states agree.",
+      "passed": true
+    },
+    {
+      "contract": "Collapsing the last open stage: closed process content is not interactive.",
+      "passed": true
+    },
+    {
+      "contract": "Collapsing the last open stage: intrinsic height is restored after the transition.",
+      "passed": true
+    },
+    {
+      "contract": "Native details opening: only the requested native details is open.",
+      "passed": true
+    },
+    {
+      "contract": "Native details opening: summary accessibility states agree.",
+      "passed": true
+    },
+    {
+      "contract": "Native details opening: closed process content is not interactive.",
+      "passed": true
+    },
+    {
+      "contract": "Native details opening: intrinsic height is restored after the transition.",
+      "passed": true
+    },
+    {
+      "contract": "Native expansion updates the connected-process indicator.",
+      "passed": true
+    },
+    {
+      "contract": "End moves keyboard focus to the final process summary.",
+      "passed": true
+    },
+    {
+      "contract": "ArrowDown wraps keyboard focus to the first process summary.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard activation: only the requested native details is open.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard activation: summary accessibility states agree.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard activation: closed process content is not interactive.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard activation: intrinsic height is restored after the transition.",
+      "passed": true
+    },
+    {
+      "contract": "The emitted home contains all four selectable experiences, including finance.",
+      "passed": true
+    },
+    {
+      "contract": "Switching experience returns focus from outgoing content to the selected tab.",
+      "passed": true
+    },
+    {
+      "contract": "Outgoing panel can fade while remaining inaccessible to interaction.",
+      "passed": true
+    },
+    {
+      "contract": "A rapidly replaced experience fades from its current opacity.",
+      "passed": true
+    },
+    {
+      "contract": "A rapidly replaced experience preserves the current container height.",
+      "passed": true
+    },
+    {
+      "contract": "Rapid experience changes: one experience panel remains visible.",
+      "passed": true
+    },
+    {
+      "contract": "Rapid experience changes: inactive experiences cannot receive focus.",
+      "passed": true
+    },
+    {
+      "contract": "Rapid experience changes: temporary panel positioning is removed.",
+      "passed": true
+    },
+    {
+      "contract": "Rapid experience changes: normal document flow is restored.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard experience selection: one experience panel remains visible.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard experience selection: inactive experiences cannot receive focus.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard experience selection: temporary panel positioning is removed.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard experience selection: normal document flow is restored.",
+      "passed": true
+    },
+    {
+      "contract": "Home selects and focuses the first experience tab.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard selection of the final financial experience: one experience panel remains visible.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard selection of the final financial experience: inactive experiences cannot receive focus.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard selection of the final financial experience: temporary panel positioning is removed.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard selection of the final financial experience: normal document flow is restored.",
+      "passed": true
+    },
+    {
+      "contract": "End selects and focuses the financial tab.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard wrap after the financial experience: one experience panel remains visible.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard wrap after the financial experience: inactive experiences cannot receive focus.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard wrap after the financial experience: temporary panel positioning is removed.",
+      "passed": true
+    },
+    {
+      "contract": "Keyboard wrap after the financial experience: normal document flow is restored.",
+      "passed": true
+    },
+    {
+      "contract": "ArrowRight wraps from finance to the first experience.",
+      "passed": true
+    },
+    {
+      "contract": "Interrupted financial experience transition: one experience panel remains visible.",
+      "passed": true
+    },
+    {
+      "contract": "Interrupted financial experience transition: inactive experiences cannot receive focus.",
+      "passed": true
+    },
+    {
+      "contract": "Interrupted financial experience transition: temporary panel positioning is removed.",
+      "passed": true
+    },
+    {
+      "contract": "Interrupted financial experience transition: normal document flow is restored.",
+      "passed": true
+    },
+    {
+      "contract": "Enabling reduced motion ends active layout animations immediately.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion updates the shared decoration state.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion during a process transition: only the requested native details is open.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion during a process transition: summary accessibility states agree.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion during a process transition: closed process content is not interactive.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion during a process transition: intrinsic height is restored after the transition.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion during an experience transition: one experience panel remains visible.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion during an experience transition: inactive experiences cannot receive focus.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion during an experience transition: temporary panel positioning is removed.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion during an experience transition: normal document flow is restored.",
+      "passed": true
+    },
+    {
+      "contract": "Interactions remain immediate while reduced motion is enabled.",
+      "passed": true
+    },
+    {
+      "contract": "Interaction with reduced motion: only the requested native details is open.",
+      "passed": true
+    },
+    {
+      "contract": "Interaction with reduced motion: summary accessibility states agree.",
+      "passed": true
+    },
+    {
+      "contract": "Interaction with reduced motion: closed process content is not interactive.",
+      "passed": true
+    },
+    {
+      "contract": "Interaction with reduced motion: intrinsic height is restored after the transition.",
+      "passed": true
+    },
+    {
+      "contract": "Experience with reduced motion: one experience panel remains visible.",
+      "passed": true
+    },
+    {
+      "contract": "Experience with reduced motion: inactive experiences cannot receive focus.",
+      "passed": true
+    },
+    {
+      "contract": "Experience with reduced motion: temporary panel positioning is removed.",
+      "passed": true
+    },
+    {
+      "contract": "Experience with reduced motion: normal document flow is restored.",
+      "passed": true
+    },
+    {
+      "contract": "The financial experience also respects reduced motion.",
+      "passed": true
+    },
+    {
+      "contract": "Financial experience with reduced motion: one experience panel remains visible.",
+      "passed": true
+    },
+    {
+      "contract": "Financial experience with reduced motion: inactive experiences cannot receive focus.",
+      "passed": true
+    },
+    {
+      "contract": "Financial experience with reduced motion: temporary panel positioning is removed.",
+      "passed": true
+    },
+    {
+      "contract": "Financial experience with reduced motion: normal document flow is restored.",
+      "passed": true
+    },
+    {
+      "contract": "The explicit pause control settles movement and retains the user preference.",
+      "passed": true
+    },
+    {
+      "contract": "The explicit pause survives route-style reinitialization.",
+      "passed": true
+    },
+    {
+      "contract": "Hiding the document settles active layout motion.",
+      "passed": true
+    },
+    {
+      "contract": "Document hidden during transition: only the requested native details is open.",
+      "passed": true
+    },
+    {
+      "contract": "Document hidden during transition: summary accessibility states agree.",
+      "passed": true
+    },
+    {
+      "contract": "Document hidden during transition: closed process content is not interactive.",
+      "passed": true
+    },
+    {
+      "contract": "Document hidden during transition: intrinsic height is restored after the transition.",
+      "passed": true
+    },
+    {
+      "contract": "Visible document resumes the permitted decorative state.",
+      "passed": true
+    },
+    {
+      "contract": "Viewport resize clears stale animated heights.",
+      "passed": true
+    },
+    {
+      "contract": "Resize during process transition: only the requested native details is open.",
+      "passed": true
+    },
+    {
+      "contract": "Resize during process transition: summary accessibility states agree.",
+      "passed": true
+    },
+    {
+      "contract": "Resize during process transition: closed process content is not interactive.",
+      "passed": true
+    },
+    {
+      "contract": "Resize during process transition: intrinsic height is restored after the transition.",
+      "passed": true
+    },
+    {
+      "contract": "Resize during experience transition: one experience panel remains visible.",
+      "passed": true
+    },
+    {
+      "contract": "Resize during experience transition: inactive experiences cannot receive focus.",
+      "passed": true
+    },
+    {
+      "contract": "Resize during experience transition: temporary panel positioning is removed.",
+      "passed": true
+    },
+    {
+      "contract": "Resize during experience transition: normal document flow is restored.",
+      "passed": true
+    },
+    {
+      "contract": "Late intrinsic panel size changes release the fixed transition height.",
+      "passed": true
+    },
+    {
+      "contract": "Late experience content size change: one experience panel remains visible.",
+      "passed": true
+    },
+    {
+      "contract": "Late experience content size change: inactive experiences cannot receive focus.",
+      "passed": true
+    },
+    {
+      "contract": "Late experience content size change: temporary panel positioning is removed.",
+      "passed": true
+    },
+    {
+      "contract": "Late experience content size change: normal document flow is restored.",
+      "passed": true
+    },
+    {
+      "contract": "Disposal cancels every active layout animation.",
+      "passed": true
+    },
+    {
+      "contract": "Disposal disconnects all registered observers.",
+      "passed": true
+    },
+    {
+      "contract": "Disposal cancels the pending page animation frame.",
+      "passed": true
+    },
+    {
+      "contract": "Disposal removes process listeners before a body/route replacement.",
+      "passed": true
+    },
+    {
+      "contract": "No Web Animations API fallback: only the requested native details is open.",
+      "passed": true
+    },
+    {
+      "contract": "No Web Animations API fallback: summary accessibility states agree.",
+      "passed": true
+    },
+    {
+      "contract": "No Web Animations API fallback: closed process content is not interactive.",
+      "passed": true
+    },
+    {
+      "contract": "No Web Animations API fallback: intrinsic height is restored after the transition.",
+      "passed": true
+    },
+    {
+      "contract": "No Web Animations API experience fallback: one experience panel remains visible.",
+      "passed": true
+    },
+    {
+      "contract": "No Web Animations API experience fallback: inactive experiences cannot receive focus.",
+      "passed": true
+    },
+    {
+      "contract": "No Web Animations API experience fallback: temporary panel positioning is removed.",
+      "passed": true
+    },
+    {
+      "contract": "No Web Animations API experience fallback: normal document flow is restored.",
+      "passed": true
+    },
+    {
+      "contract": "Financial experience without the Web Animations API: one experience panel remains visible.",
+      "passed": true
+    },
+    {
+      "contract": "Financial experience without the Web Animations API: inactive experiences cannot receive focus.",
+      "passed": true
+    },
+    {
+      "contract": "Financial experience without the Web Animations API: temporary panel positioning is removed.",
+      "passed": true
+    },
+    {
+      "contract": "Financial experience without the Web Animations API: normal document flow is restored.",
+      "passed": true
+    },
+    {
+      "contract": "All core interactions work without Element.animate.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion present at initialization: only the requested native details is open.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion present at initialization: summary accessibility states agree.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion present at initialization: closed process content is not interactive.",
+      "passed": true
+    },
+    {
+      "contract": "Reduced motion present at initialization: intrinsic height is restored after the transition.",
+      "passed": true
+    },
+    {
+      "contract": "Initial system preference prevents all layout motion.",
+      "passed": true
+    },
+    {
+      "contract": "The financial case opens the declared demo inside the suite.",
+      "passed": true
+    },
+    {
+      "contract": "The suite exposes one active frame when finance opens.",
+      "passed": true
+    },
+    {
+      "contract": "The financial frame receives the current interface theme after loading.",
+      "passed": true
+    },
+    {
+      "contract": "Leaving finance signals its lifecycle pause while preserving the loaded frame.",
+      "passed": true
+    },
+    {
+      "contract": "Cross-origin messages cannot select the financial experience.",
+      "passed": true
+    },
+    {
+      "contract": "Unknown senders cannot select the financial experience.",
+      "passed": true
+    },
+    {
+      "contract": "A known portable demo can return to finance without reloading its state.",
+      "passed": true
+    },
+    {
+      "contract": "The suite retains the financial frame state across perspective changes.",
+      "passed": true
+    },
+    {
+      "contract": "Closing finance restores focus to its original case link.",
+      "passed": true
+    },
+    {
+      "contract": "Closing the suite pauses all loaded demo frames.",
+      "passed": true
+    },
+    {
+      "contract": "Reopening finance preserves the existing loaded document.",
+      "passed": true
+    },
+    {
+      "contract": "The actual site script executed in the VM is byte-identical to the emitted asset.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): the emitted document exposes the seven specified areas in order.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): initial selection, roving focus, visibility and inert states agree.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): desktop navigation announces its vertical orientation.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): selecting operaciones reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): selecting finanzas reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): selecting logistica reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): selecting proyectos reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): selecting comercial reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): selecting personas reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): selecting documentos reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): selecting the current area does not start a redundant transition.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): selection moves focus out of an outgoing panel to the new tab.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): the outgoing panel may fade but cannot remain interactive.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): height and both panel fades run concurrently with bounded durations.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): an interrupted transition starts at the current visual height.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): the replaced panel fades from its current opacity and transform.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): an obsolete completion callback cannot cancel the latest transition.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): rapid changes finish on the most recently requested area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): returning to a still-visible outgoing area retains its current opacity.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): End selects and focuses documentos, with wrapping when needed.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): ArrowDown selects and focuses operaciones, with wrapping when needed.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): ArrowUp selects and focuses documentos, with wrapping when needed.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): Home selects and focuses operaciones, with wrapping when needed.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): ArrowRight selects and focuses finanzas, with wrapping when needed.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): ArrowLeft selects and focuses operaciones, with wrapping when needed.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): Tab remains available for native focus traversal.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): native Enter activation works without arrow keys.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): a click on the nested tab label selects its process.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): enabling reduced motion cancels layout animations and keeps the latest selection.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): reduced motion keeps subsequent selections immediate.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): manual pause settles the process transition and remembers the preference.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): manual pause survives reinitialization and keeps the map usable.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): a hidden document releases layout effects and suppresses new ones.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): a mobile resize clears fixed heights and updates the announced orientation.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): mobile keyboard selection requests nearest-tab visibility with permitted motion.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): mobile reduced motion requests immediate tab visibility.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): a size notification for an inactive area cannot cancel the active transition.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): a late active-panel size change restores the new intrinsic height.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): operaciones opens the declared operaciones demo in the correct language.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): closing operaciones returns to its process CTA without changing the area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): finanzas opens the declared finanzas demo in the correct language.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): closing finanzas returns to its process CTA without changing the area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): logistica opens the declared almacen demo in the correct language.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): closing almacen returns to its process CTA without changing the area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): proyectos opens the declared planta-3d demo in the correct language.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): closing planta-3d returns to its process CTA without changing the area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): comercial retains an ordinary contact anchor for its proposed pilot.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): personas retains an ordinary contact anchor for its proposed pilot.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): documentos retains an ordinary contact anchor for its proposed pilot.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): a modified demo click preserves ordinary browser navigation.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): disposal cancels active effects and disconnects observers and animation frames.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): disposal removes both process click and keyboard listeners.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): disposed process controls cannot mutate the selected area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): reinitialization installs one transition handler without duplicate animation effects.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): the reinitialized map remains fully selectable.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): all seven areas work without the Web Animations API.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (es): an initial reduced-motion preference prevents layout and smooth-scroll requests in every area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): the emitted document exposes the seven specified areas in order.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): initial selection, roving focus, visibility and inert states agree.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): desktop navigation announces its vertical orientation.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): selecting operaciones reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): selecting finanzas reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): selecting logistica reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): selecting proyectos reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): selecting comercial reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): selecting personas reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): selecting documentos reaches its own panel and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): selecting the current area does not start a redundant transition.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): selection moves focus out of an outgoing panel to the new tab.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): the outgoing panel may fade but cannot remain interactive.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): height and both panel fades run concurrently with bounded durations.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): an interrupted transition starts at the current visual height.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): the replaced panel fades from its current opacity and transform.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): an obsolete completion callback cannot cancel the latest transition.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): rapid changes finish on the most recently requested area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): returning to a still-visible outgoing area retains its current opacity.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): End selects and focuses documentos, with wrapping when needed.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): ArrowDown selects and focuses operaciones, with wrapping when needed.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): ArrowUp selects and focuses documentos, with wrapping when needed.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): Home selects and focuses operaciones, with wrapping when needed.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): ArrowRight selects and focuses finanzas, with wrapping when needed.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): ArrowLeft selects and focuses operaciones, with wrapping when needed.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): Tab remains available for native focus traversal.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): native Enter activation works without arrow keys.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): a click on the nested tab label selects its process.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): enabling reduced motion cancels layout animations and keeps the latest selection.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): reduced motion keeps subsequent selections immediate.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): manual pause settles the process transition and remembers the preference.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): manual pause survives reinitialization and keeps the map usable.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): a hidden document releases layout effects and suppresses new ones.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): a mobile resize clears fixed heights and updates the announced orientation.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): mobile keyboard selection requests nearest-tab visibility with permitted motion.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): mobile reduced motion requests immediate tab visibility.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): a size notification for an inactive area cannot cancel the active transition.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): a late active-panel size change restores the new intrinsic height.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): operaciones opens the declared operaciones demo in the correct language.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): closing operaciones returns to its process CTA without changing the area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): finanzas opens the declared finanzas demo in the correct language.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): closing finanzas returns to its process CTA without changing the area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): logistica opens the declared almacen demo in the correct language.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): closing almacen returns to its process CTA without changing the area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): proyectos opens the declared planta-3d demo in the correct language.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): closing planta-3d returns to its process CTA without changing the area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): comercial retains an ordinary contact anchor for its proposed pilot.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): personas retains an ordinary contact anchor for its proposed pilot.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): documentos retains an ordinary contact anchor for its proposed pilot.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): a modified demo click preserves ordinary browser navigation.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): disposal cancels active effects and disconnects observers and animation frames.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): disposal removes both process click and keyboard listeners.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): disposed process controls cannot mutate the selected area.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): reinitialization installs one transition handler without duplicate animation effects.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): the reinitialized map remains fully selectable.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): all seven areas work without the Web Animations API.",
+      "passed": true
+    },
+    {
+      "contract": "AI processes (en): an initial reduced-motion preference prevents layout and smooth-scroll requests in every area.",
+      "passed": true
+    }
+  ]
+}

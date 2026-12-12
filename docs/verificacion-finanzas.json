@@ -1,0 +1,97 @@
+{
+  "ok": true,
+  "checks": 948,
+  "groups": 12,
+  "engine": "1.0.0",
+  "data": {
+    "synthetic": true,
+    "currency": "CLP",
+    "unit": "MMCLP",
+    "cutoff": "2026-10-09",
+    "months": 9
+  },
+  "baseline": {
+    "revenue": 5565.88,
+    "ebitda": 1144.21,
+    "ebitdaMargin": 0.20557575801131178,
+    "netIncome": 657.9075000000001,
+    "openingCash": 190,
+    "operatingCashFlow": 755.4075000000001,
+    "investingCashFlow": -305,
+    "financingCashFlow": -158,
+    "closingCash": 482.40750000000014,
+    "project": {
+      "initialInvestment": 444,
+      "npv": 80.24995611816453,
+      "irr": 0.17832116959946176,
+      "payback": 3.7095803327950936,
+      "discountedPayback": 5.171488953498196
+    }
+  },
+  "results": [
+    {
+      "name": "NPV: closed-form cash-flow oracles, period zero, timing and zero rate",
+      "ok": true,
+      "checks": 12
+    },
+    {
+      "name": "IRR: known roots, negative returns, zeros and ambiguity",
+      "ok": true,
+      "checks": 19
+    },
+    {
+      "name": "Project: explicit cash-flow oracle, no loss credit and terminal taxes",
+      "ok": true,
+      "checks": 16
+    },
+    {
+      "name": "Payback: fractional operating recovery, no recovery and final lump sums",
+      "ok": true,
+      "checks": 13
+    },
+    {
+      "name": "Project assumptions: real growth, independent tax and invalid inputs",
+      "ok": true,
+      "checks": 46
+    },
+    {
+      "name": "Management: independent one-family profit, cash and EBITDA bridge oracle",
+      "ok": true,
+      "checks": 16
+    },
+    {
+      "name": "Management: temporal aggregation, stock balances, weighted margins and totals",
+      "ok": true,
+      "checks": 85
+    },
+    {
+      "name": "Management: all period statements, cash classes and bridge reconciliations",
+      "ok": true,
+      "checks": 325
+    },
+    {
+      "name": "Management: zero denominators, losses, data defects and no non-finite values",
+      "ok": true,
+      "checks": 364
+    },
+    {
+      "name": "Sensitivity: true recalculation, financial directions and base cell",
+      "ok": true,
+      "checks": 26
+    },
+    {
+      "name": "Presets: material downside/upside, bounded horizons and immutability",
+      "ok": true,
+      "checks": 22
+    },
+    {
+      "name": "Deployment runtime: browser-global IIFE without DOM, modules or network",
+      "ok": true,
+      "checks": 4
+    }
+  ],
+  "limitations": [
+    "Pruebas numéricas y de contrato en Node; no sustituyen revisión visual del navegador.",
+    "Datos y supuestos sintéticos; no verificación de estados financieros reales ni conformidad tributaria."
+  ]
+}

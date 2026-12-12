@@ -1,0 +1,803 @@
+{
+  "scope": "Actual emitted financial HTML, source currency and financial UI behaviour in an isolated Node VM with DOM/WAAPI stand-ins; no browser, visual, real-download or print rendering.",
+  "file": "public/demos/finanzas.html",
+  "checks": 170,
+  "failures": 0,
+  "results": [
+    {
+      "contract": "All financial build placeholders are resolved.",
+      "passed": true
+    },
+    {
+      "contract": "The delivered data exactly matches the editable financial source.",
+      "passed": true
+    },
+    {
+      "contract": "The delivered case explicitly identifies its fictional company, synthetic data and currency units.",
+      "passed": true
+    },
+    {
+      "contract": "The delivered financial document has unique element IDs.",
+      "passed": true
+    },
+    {
+      "contract": "The financial document has a single main heading and main landmark.",
+      "passed": true
+    },
+    {
+      "contract": "The skip link targets the financial main landmark.",
+      "passed": true
+    },
+    {
+      "contract": "The financial application does not require external JavaScript resources.",
+      "passed": true
+    },
+    {
+      "contract": "The financial application carries its styles in the document.",
+      "passed": true
+    },
+    {
+      "contract": "The built document includes the current editable financial styles.",
+      "passed": true
+    },
+    {
+      "contract": "Accessible references resolve inside the financial document.",
+      "passed": true,
+      "detail": "button aria-controls=panel-vision"
+    },
+    {
+      "contract": "Accessible references resolve inside the financial document.",
+      "passed": true,
+      "detail": "button aria-controls=panel-rentabilidad"
+    },
+    {
+      "contract": "Accessible references resolve inside the financial document.",
+      "passed": true,
+      "detail": "button aria-controls=panel-caja"
+    },
+    {
+      "contract": "Accessible references resolve inside the financial document.",
+      "passed": true,
+      "detail": "button aria-controls=panel-inversion"
+    },
+    {
+      "contract": "Accessible references resolve inside the financial document.",
+      "passed": true,
+      "detail": "label for=period-select"
+    },
+    {
+      "contract": "Accessible references resolve inside the financial document.",
+      "passed": true,
+      "detail": "section aria-labelledby=tab-vision"
+    },
+    {
+      "contract": "Accessible references resolve inside the financial document.",
+      "passed": true,
+      "detail": "section aria-labelledby=tab-rentabilidad"
+    },
+    {
+      "contract": "Accessible references resolve inside the financial document.",
+      "passed": true,
+      "detail": "section aria-labelledby=tab-caja"
+    },
+    {
+      "contract": "Accessible references resolve inside the financial document.",
+      "passed": true,
+      "detail": "section aria-labelledby=tab-inversion"
+    },
+    {
+      "contract": "The application exposes four financial analysis views.",
+      "passed": true
+    },
+    {
+      "contract": "Exactly one financial view is active in the initial HTML.",
+      "passed": true
+    },
+    {
+      "contract": "Initial financial tab selection and keyboard entry agree.",
+      "passed": true,
+      "detail": "tab-vision"
+    },
+    {
+      "contract": "Initial financial tab selection and keyboard entry agree.",
+      "passed": true,
+      "detail": "tab-rentabilidad"
+    },
+    {
+      "contract": "Initial financial tab selection and keyboard entry agree.",
+      "passed": true,
+      "detail": "tab-caja"
+    },
+    {
+      "contract": "Initial financial tab selection and keyboard entry agree.",
+      "passed": true,
+      "detail": "tab-inversion"
+    },
+    {
+      "contract": "The built document includes the current editable runtime.",
+      "passed": true,
+      "detail": "model.js"
+    },
+    {
+      "contract": "The built document includes the current editable runtime.",
+      "passed": true,
+      "detail": "ui.js"
+    },
+    {
+      "contract": "The delivered financial JavaScript parses.",
+      "passed": true
+    },
+    {
+      "contract": "The delivered financial JavaScript parses.",
+      "passed": true
+    },
+    {
+      "contract": "The delivered financial JavaScript parses.",
+      "passed": true
+    },
+    {
+      "contract": "The actual delivered financial application initializes in an isolated DOM fixture.",
+      "passed": true
+    },
+    {
+      "contract": "Overview figures agree with the model after presentation rounding.",
+      "passed": true
+    },
+    {
+      "contract": "The initial view renders all nine closed financial months.",
+      "passed": true
+    },
+    {
+      "contract": "The initial overview defers investment sensitivity, investment inputs and hidden cash charts.",
+      "passed": true
+    },
+    {
+      "contract": "End opens and focuses the investment view using the actual tab handler.",
+      "passed": true
+    },
+    {
+      "contract": "Investment has its own horizon and creates all nine paired controls on demand.",
+      "passed": true
+    },
+    {
+      "contract": "Opening investment computes and renders the 25-scenario sensitivity matrix.",
+      "passed": true
+    },
+    {
+      "contract": "The cash-flow table includes t₀ and every project year.",
+      "passed": true
+    },
+    {
+      "contract": "Editing a valid assumption updates the calculated and displayed NPV.",
+      "passed": true
+    },
+    {
+      "contract": "Investment edits do not rewrite the historical business results.",
+      "passed": true
+    },
+    {
+      "contract": "An empty assumption is marked invalid and preserves the last complete scenario.",
+      "passed": true
+    },
+    {
+      "contract": "A valid sibling edit does not publish a partially invalid scenario.",
+      "passed": true
+    },
+    {
+      "contract": "Repairing the invalid field applies the complete set of current valid inputs.",
+      "passed": true
+    },
+    {
+      "contract": "Invalid rate or fractional year leaves the validated project intact.",
+      "passed": true,
+      "detail": "discountRate"
+    },
+    {
+      "contract": "Invalid rate or fractional year leaves the validated project intact.",
+      "passed": true,
+      "detail": "years"
+    },
+    {
+      "contract": "Reset restores every baseline assumption.",
+      "passed": true
+    },
+    {
+      "contract": "A preset updates the complete scenario and its selection state.",
+      "passed": true
+    },
+    {
+      "contract": "Selecting a sensitivity cell applies its rate and savings to the complete project.",
+      "passed": true
+    },
+    {
+      "contract": "Selecting a cell preserves both sensitivity axes for stable comparison.",
+      "passed": true
+    },
+    {
+      "contract": "Sensitivity restores focus to the selected cell after its contents update.",
+      "passed": true
+    },
+    {
+      "contract": "The loss scenario has negative NPV and no fabricated IRR or payback.",
+      "passed": true
+    },
+    {
+      "contract": "Unavailable project measures and negative value have explicit presentation states.",
+      "passed": true
+    },
+    {
+      "contract": "Downloaded JSON preserves units, synthetic context and the latest valid initial outlay.",
+      "passed": true
+    },
+    {
+      "contract": "The export carries exact project cash flows and NPV rather than rounded screen values.",
+      "passed": true
+    },
+    {
+      "contract": "Profitability renders the complete income statement and all product families on demand.",
+      "passed": true
+    },
+    {
+      "contract": "A monthly cash view uses the opening and closing balances of that selected month.",
+      "passed": true
+    },
+    {
+      "contract": "A negative monthly cash movement remains negative in the presentation.",
+      "passed": true
+    },
+    {
+      "contract": "Pausing motion settles all three cash counters at their exact targets.",
+      "passed": true
+    },
+    {
+      "contract": "A rapidly retargeted counter resumes from its currently displayed value.",
+      "passed": true
+    },
+    {
+      "contract": "A reduced-motion change cancels active view animations and restores intrinsic layout.",
+      "passed": true
+    },
+    {
+      "contract": "Financial navigation remains available without starting motion after reduced motion is enabled.",
+      "passed": true
+    },
+    {
+      "contract": "Language changes update document metadata and navigation labels.",
+      "passed": true
+    },
+    {
+      "contract": "English project values retain the same numerical model and t₀ timing.",
+      "passed": true
+    },
+    {
+      "contract": "A new document restores the selected period, view and validated investment assumptions.",
+      "passed": true
+    },
+    {
+      "contract": "Blocked browser storage preserves the functional simulator with a visible storage status.",
+      "passed": true
+    },
+    {
+      "contract": "Printing prepares all four views, including previously deferred financial charts.",
+      "passed": true
+    },
+    {
+      "contract": "Printing reveals source tables and includes a dated report context.",
+      "passed": true
+    },
+    {
+      "contract": "After printing, disclosure states and the original analysis view are restored.",
+      "passed": true
+    },
+    {
+      "contract": "The hosted financial return link closes its parent suite instead of navigating a nested portfolio.",
+      "passed": true
+    },
+    {
+      "contract": "Modified portfolio navigation preserves its native link behaviour.",
+      "passed": true
+    },
+    {
+      "contract": "The financial simulator remains functional without the Web Animations API.",
+      "passed": true
+    },
+    {
+      "contract": "Rendering all financial views does not introduce duplicate IDs.",
+      "passed": true
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "A"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "A"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "BUTTON aria-controls=panel-vision"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "tab-vision"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "BUTTON aria-controls=panel-rentabilidad"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "tab-rentabilidad"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "BUTTON aria-controls=panel-caja"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "tab-caja"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "BUTTON aria-controls=panel-inversion"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "tab-inversion"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "theme-toggle"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "A"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "motion-toggle"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "print-report"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "LABEL for=period-select"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "period-select"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "SECTION aria-labelledby=tab-vision"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "metric-select"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "SVG aria-labelledby=trend-title"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "SVG aria-labelledby=trend-desc"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "SECTION aria-labelledby=tab-rentabilidad"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "SVG aria-labelledby=profit-waterfall-title"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "SVG aria-labelledby=profit-waterfall-desc"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "SECTION aria-labelledby=tab-caja"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "SVG aria-labelledby=cash-waterfall-title"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "SVG aria-labelledby=cash-waterfall-desc"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "SECTION aria-labelledby=tab-inversion"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "reset-scenario"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "LABEL for=param-capex"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "param-capex"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "range-capex"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "LABEL for=param-savings"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "param-savings"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "range-savings"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "LABEL for=param-discountRate"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "param-discountRate"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "range-discountRate"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "LABEL for=param-years"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "INPUT aria-describedby=help-years"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "param-years"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "range-years"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "LABEL for=param-incrementalOpex"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "param-incrementalOpex"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "range-incrementalOpex"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "LABEL for=param-taxRate"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "INPUT aria-describedby=help-taxRate"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "param-taxRate"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "range-taxRate"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "LABEL for=param-residual"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "INPUT aria-describedby=help-residual"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "param-residual"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "range-residual"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "LABEL for=param-workingCapital"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "INPUT aria-describedby=help-workingCapital"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "param-workingCapital"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "range-workingCapital"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "LABEL for=param-savingsGrowth"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "INPUT aria-describedby=help-savingsGrowth"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "param-savingsGrowth"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "range-savingsGrowth"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "download-scenario"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "SVG aria-labelledby=investment-chart-title"
+    },
+    {
+      "contract": "Dynamically rendered accessible references resolve.",
+      "passed": true,
+      "detail": "SVG aria-labelledby=investment-chart-desc"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "BUTTON"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "A"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "A"
+    },
+    {
+      "contract": "Rendered financial controls have accessible names.",
+      "passed": true,
+      "detail": "A"
+    },
+    {
+      "contract": "Interaction scenarios complete without financial application console errors.",
+      "passed": true
+    }
+  ]
+}

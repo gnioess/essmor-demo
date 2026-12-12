@@ -1,0 +1,21 @@
+{
+  "name": "essmor",
+  "private": true,
+  "type": "module",
+  "description": "ESSMOR — Gino Espinosa · Implementación de IA, datos y automatización en los procesos del negocio",
+  "scripts": {
+    "build": "node build.mjs",
+    "build:all": "node tools/rebuild.mjs",
+    "bundle": "node tools/bundle.mjs entrega/essmor-completo-pro.html",
+    "modular": "node tools/modular.mjs entrega/essmor-modular",
+    "check": "python3 tools/validate_site.py",
+    "dev": "node build.mjs && node tools/serve.mjs",
+    "og": "node tools/build_og.mjs",
+    "still": "node tools/planta3d/build_still.mjs",
+    "predictiva": "python3 tools/predictiva/build.py",
+    "cv": "node tools/build_cv.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

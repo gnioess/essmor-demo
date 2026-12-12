@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "synthetic": true,
+  "plantName": "ESS",
+  "period": "ene–oct 2026",
+  "asOf": "09-10-2026",
+  "partialLastMonth": true,
+  "metrics": {
+    "productionKg": 18197386.5,
+    "scrapKg": 623901.1,
+    "scrapPct": 3.3148693822626667,
+    "oeePct": 57.84,
+    "lastMonthOeePct": 59.699999999999996,
+    "machineCount": 6
+  },
+  "machines": [
+    {
+      "code": "RE1",
+      "name": "Reaserradora 1",
+      "productionKg": 2544547.8,
+      "scrapKg": 101862.9,
+      "scrapPct": 3.849,
+      "oeePct": 57.99999999999999,
+      "oeeTargetPct": 56.99999999999999
+    },
+    {
+      "code": "CP2",
+      "name": "Cepilladora 2",
+      "productionKg": 3646640.0,
+      "scrapKg": 112842.0,
+      "scrapPct": 3.002,
+      "oeePct": 60.0,
+      "oeeTargetPct": 61.0
+    },
+    {
+      "code": "CP1",
+      "name": "Cepilladora 1",
+      "productionKg": 6091041.0,
+      "scrapKg": 118710.7,
+      "scrapPct": 1.912,
+      "oeePct": 61.1,
+      "oeeTargetPct": 63.0
+    },
+    {
+      "code": "MO2",
+      "name": "Moldurera 2",
+      "productionKg": 1810911.6,
+      "scrapKg": 86483.4,
+      "scrapPct": 4.558,
+      "oeePct": 50.6,
+      "oeeTargetPct": 53.0
+    },
+    {
+      "code": "FJ1",
+      "name": "Finger-joint 1",
+      "productionKg": 1306976.9,
+      "scrapKg": 84350.6,
+      "scrapPct": 6.063,
+      "oeePct": 55.300000000000004,
+      "oeeTargetPct": 55.00000000000001
+    },
+    {
+      "code": "LA1",
+      "name": "Laminadora MLC",
+      "productionKg": 2797269.2,
+      "scrapKg": 119651.5,
+      "scrapPct": 4.102,
+      "oeePct": 56.49999999999999,
+      "oeeTargetPct": 60.0
+    }
+  ],
+  "monthlyOee": [
+    {
+      "month": "ene",
+      "oeePct": 55.7,
+      "targetPct": 56.49999999999999
+    },
+    {
+      "month": "feb",
+      "oeePct": 55.00000000000001,
+      "targetPct": 56.8
+    },
+    {
+      "month": "mar",
+      "oeePct": 56.89999999999999,
+      "targetPct": 57.099999999999994
+    },
+    {
+      "month": "abr",
+      "oeePct": 57.4,
+      "targetPct": 57.4
+    },
+    {
+      "month": "may",
+      "oeePct": 58.5,
+      "targetPct": 57.699999999999996
+    },
+    {
+      "month": "jun",
+      "oeePct": 58.5,
+      "targetPct": 57.99999999999999
+    },
+    {
+      "month": "jul",
+      "oeePct": 59.099999999999994,
+      "targetPct": 58.3
+    },
+    {
+      "month": "ago",
+      "oeePct": 59.3,
+      "targetPct": 58.599999999999994
+    },
+    {
+      "month": "sep",
+      "oeePct": 58.3,
+      "targetPct": 58.9
+    },
+    {
+      "month": "oct",
+      "oeePct": 59.699999999999996,
+      "targetPct": 59.199999999999996
+    }
+  ],
+  "inventory": {
+    "asOf": "09-10-2026",
+    "skuCount": 162,
+    "targetedSkuCount": 120,
+    "belowTargetSkuCount": 62,
+    "zeroStockSkuCount": 11,
+    "coveragePct": 82.48365035085679,
+    "targetKg": 983079.2,
+    "stockWithTargetKg": 810879.61,
+    "allStockKg": 817989.43,
+    "deficitKg": 345695.66
+  },
+  "provenance": {
+    "file": "tools/operaciones/data/demo.json",
+    "sha256": "2ea542d89d1979dce96486151339b3204aa2dfe0b6c3cda48603d231cdbf5adc",
+    "production": "Suma de D[maquina].prod. Kilogramos de producción del conjunto sintético, para las seis máquinas incluidas en el análisis de merma.",
+    "scrapPct": "100 × suma(D.chat) / (suma(D.prod) + suma(D.chat)).",
+    "oeePct": "100 × media aritmética de META.oeePl[].oee, según la metodología original. El OEE de cada máquina está ponderado por metros lineales producidos.",
+    "coveragePct": "100 × suma(su × fx) / suma(ku × fx), incluyendo solo SKU con ku > 0. Corresponde a cobertura en kilogramos.",
+    "warehouseDemo": "La base sintética inicial del almacén se deriva del mismo KAN: cantidades, objetivos y última producción. KAN.b03/b66/bot conservan las etiquetas históricas 01/05/otras del almacén. Los datos locales existentes solo cambian al aceptar una actualización; este JSON no los consulta.",
+    "scope": "Seis máquinas de análisis de producción; el inventario incluye nueve máquinas. Son alcances distintos.",
+    "caution": "Octubre es parcial al corte. No comparar totales de octubre contra meses completos sin normalizar. Cobertura agregada no implica disponibilidad de cada SKU."
+  }
+}

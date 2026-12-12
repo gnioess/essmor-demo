@@ -1,0 +1,119 @@
+{
+  "version": 1,
+  "id": "maderas-demo-acopios-v1",
+  "name": "ESS · acopios por proceso",
+  "synthetic": true,
+  "layout": {
+    "counts": {"1C": 6, "1H": 6, "2C": 10, "2H": 10},
+    "dimensions": {
+      "n1": {"largo": 52, "ancho": 38},
+      "n2": {"largo": 52, "ancho": 42},
+      "n3": {"largo": 42, "ancho": 44},
+      "patio": {"largo": 100, "ancho": 26},
+      "ox": {"largo": 22, "ancho": 18, "gap": 11, "v": 2},
+      "am": {"largo": 42, "ancho": 36, "gap": 6}
+    },
+    "plantModel": {
+      "version": 1,
+      "source": "tools/planta3d/engine.js",
+      "unit": "m",
+      "meaning": "Huellas y separaciones del modelo ilustrativo de ESS; no corresponden a un levantamiento físico ni acreditan capacidad de carga.",
+      "positions": {
+        "n1": {"x": 86, "z": -37},
+        "n2": {"x": 86, "z": 9},
+        "n3": {"x": 139, "z": -34},
+        "am": {"x": 139, "z": 12},
+        "patio": {"x": 110, "z": 50},
+        "ox": {"x": 182, "z": 56}
+      },
+      "aisles": [
+        {"id": "n1-n2", "name": "Separación entre naves 1 y 2", "x": 86, "z": -15, "l": 52, "d": 6},
+        {"id": "n3-am", "name": "Separación entre nave 3 y bodega", "x": 139, "z": -9, "l": 42, "d": 6},
+        {"id": "longitudinal", "name": "Circulación longitudinal de referencia", "x": 115, "z": -13, "l": 6, "d": 86},
+        {"id": "frente-patios", "name": "Frente de acceso a los patios", "x": 110, "z": 33.5, "l": 100, "d": 7},
+        {"id": "pc-ph", "name": "Separación entre acopios PC y PH", "x": 115, "z": 50, "l": 6, "d": 26}
+      ],
+      "interiorAisleWidth": 6,
+      "interiorAisleMeaning": "Pasillo interior propuesto para esta demostración. Su ancho no se deriva de equipos ni de un estudio de circulación."
+    },
+    "patioPlan": {
+      "version": 2,
+      "splitAxis": "x",
+      "upper": {"x": 0, "z": 0, "largo": 52, "fondo": 26},
+      "lower": {"x": 58, "z": 0, "largo": 42, "fondo": 26},
+      "aisle": {"start": 52, "width": 6}
+    },
+    "distributions": [],
+    "capacities": {},
+    "notes": {
+      "1G": "Nave 1 · cepillado CP1 y CP2. El escenario distribuye las existencias en filas, sin ocupar el pasillo interior.",
+      "2G": "Nave 2 · molduras, revestimientos, finger-joint y reaserrado. Paquetes separados por familia de fabricación.",
+      "3G": "Nave 3 protegida · vigas laminadas LA1 y componentes dimensionados DI1. Las vigas de 6 y 9 m se mantienen bajo cubierta en este escenario.",
+      "PC": "Acopio temporal de pino seco y tablas, con protección prevista por el procedimiento de la demostración. La humedad de las tablas RE1 no está informada en el catálogo.",
+      "PH": "Acopio de pino cepillado impregnado CP2 y polines impregnados PO1. Las denominaciones proceden del catálogo; no se infiere un estado de curado.",
+      "AM": "Bodega protegida de productos terminados y preparación de despacho. La fracción aquí ubicada es un supuesto de demostración; no representa pedidos confirmados.",
+      "OX": "Reserva de segregación sin existencias asignadas. El catálogo no identifica lotes con mancha azul ni otro defecto que justifique ocupar esta zona."
+    },
+    "kgPerLayer": 5000,
+    "history": [],
+    "physCount": {}
+  },
+  "zones": [
+    {"key": "n1", "name": "Nave 1 · Cepillado", "protected": true, "machines": ["CP1", "CP2"]},
+    {"key": "n2", "name": "Nave 2 · Remanufactura", "protected": true, "machines": ["MO1", "MO2", "FJ1", "RE1"]},
+    {"key": "n3", "name": "Nave 3 · Laminado y dimensionado", "protected": true, "machines": ["LA1", "DI1"]},
+    {"key": "pc", "name": "PC · Acopio temporal protegido", "protected": "según procedimiento demo", "machines": ["CP1", "RE1"]},
+    {"key": "ph", "name": "PH · Madera impregnada", "protected": false, "machines": ["CP2", "PO1"]},
+    {"key": "am", "name": "Bodega y despacho", "protected": true, "machines": ["CP1", "MO1", "MO2", "FJ1", "LA1", "DI1"]},
+    {"key": "ox", "name": "Reserva de segregación", "protected": false, "machines": []}
+  ],
+  "machinePlans": {
+    "CP1": [
+      {"area": "n1", "weight": 65, "slots": ["1C1", "1C2", "1C3", "1C4", "1C5", "1C6"]},
+      {"area": "pc", "weight": 15, "slots": ["PC"]},
+      {"area": "am", "weight": 20, "slots": ["AM"]}
+    ],
+    "CP2": [
+      {"area": "n1", "weight": 75, "slots": ["1H1", "1H2", "1H3", "1H4", "1H5", "1H6"]},
+      {"area": "ph", "weight": 25, "slots": ["PH"]}
+    ],
+    "MO1": [
+      {"area": "n2", "weight": 75, "slots": ["2C1", "2C2", "2C3", "2C4"]},
+      {"area": "am", "weight": 25, "slots": ["AM"]}
+    ],
+    "MO2": [
+      {"area": "n2", "weight": 75, "slots": ["2C5", "2C6", "2C7", "2C8", "2C9", "2C10"]},
+      {"area": "am", "weight": 25, "slots": ["AM"]}
+    ],
+    "FJ1": [
+      {"area": "n2", "weight": 75, "slots": ["2H1", "2H2", "2H3", "2H4"]},
+      {"area": "am", "weight": 25, "slots": ["AM"]}
+    ],
+    "RE1": [
+      {"area": "n2", "weight": 75, "slots": ["2H5", "2H6", "2H7", "2H8", "2H9", "2H10"]},
+      {"area": "pc", "weight": 25, "slots": ["PC"]}
+    ],
+    "LA1": [
+      {"area": "n3", "weight": 75, "slots": ["3G"]},
+      {"area": "am", "weight": 25, "slots": ["AM"]}
+    ],
+    "DI1": [
+      {"area": "n3", "weight": 75, "slots": ["3G"]},
+      {"area": "am", "weight": 25, "slots": ["AM"]}
+    ],
+    "PO1": [
+      {"area": "ph", "weight": 100, "slots": ["PH"]}
+    ]
+  },
+  "assumptions": [
+    "Inventario sintético canónico: se conservan los códigos, descripciones, cantidades, factores, objetivos Kanban, canales de stock y últimas fechas de producción de la demo de Operaciones.",
+    "La asignación por proceso es un escenario ilustrativo, no una observación física ni una recomendación validada de diseño de planta.",
+    "CP1: 65% de piezas en Nave 1, 15% en PC y 20% en bodega. RE1: 75% en Nave 2 y 25% en PC. CP2: 75% en Nave 1 y 25% en PH.",
+    "MO1, MO2, FJ1, LA1 y DI1: 75% de piezas en su nave y 25% en bodega. PO1: todas sus piezas en PH. Las cuotas se redondean a piezas enteras mediante restos mayores conservando cada total.",
+    "Dentro de las filas compatibles con una máquina, los paquetes se distribuyen de forma determinista según la menor suma de kilos ya asignada. Esto no acredita capacidad, altura segura ni rotación.",
+    "Los canales b03, b66 y bot describen el reporte de stock; no se convierten en coordenadas de acopio. Última producción no determina la edad del material ni su posición.",
+    "El catálogo contiene productos manufacturados. No se crean existencias de trozos, madera verde, secado ni lotes defectuosos para completar visualmente el modelo.",
+    "OX permanece vacío porque no existe un lote identificado para segregación. No se deduce mancha azul ni otro defecto desde una familia o una fecha.",
+    "Las capacidades de carga y los conteos físicos quedan sin completar: el modelo no los aporta. Las dimensiones corresponden al modelo sintético y los pasillos interiores son una propuesta gráfica de la demo."
+  ]
+}

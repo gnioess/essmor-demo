@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#0b1523"/><g transform="translate(4 4) scale(.9333)" color="#ece5d6">
+<g class="brand-symbol-geometry" fill="none">
+  <g class="brand-grid" stroke="currentColor" stroke-width="2.2" opacity="0.5"><rect class="brand-cell" style="--i:0" x="7" y="27.24" width="65.51" height="65.51"/><rect class="brand-cell" style="--i:1" x="72.51" y="27.24" width="40.49" height="40.49"/><rect class="brand-cell" style="--i:2" x="87.98" y="67.73" width="25.02" height="25.02"/></g>
+  <path class="brand-spiral" style="--len:246" d="M7 92.76A65.51 65.51 0 0 1 72.51 27.24A40.49 40.49 0 0 1 113 67.73A25.02 25.02 0 0 1 87.98 92.76A15.47 15.47 0 0 1 72.51 77.29A9.56 9.56 0 0 1 82.07 67.73" stroke="#d8b878" stroke-width="3.92" stroke-linecap="round"/>
+  <circle class="brand-focus" cx="82.07" cy="67.73" r="4.4" fill="#d8b878"/>
+</g></g></svg>

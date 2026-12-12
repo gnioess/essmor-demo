@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": 41,
+  "three_revision": "160",
+  "scope": "Node VM, Three real, renderer simulado; no prueba visual, navegador ni GPU",
+  "shadow_projection": {
+    "overview_width_m": 440,
+    "detail_width_m": 134
+  },
+  "model": {
+    "meshes": 1966,
+    "geometry_and_materials_equal": true,
+    "machine_and_area_metadata_equal": true
+  }
+}

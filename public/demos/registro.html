@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Registro de turno · ESS</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b1523">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Registro ESS">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/demos/registro.webmanifest">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/img/app-icon-192.png">
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+/* Registro de turno · prototype app of the private lab. Manual entry → Supabase (or local demo) → analysis. */
+:root{--night:#0b1523;--night-2:#112132;--paper:#f6f5f1;--surface:#fff;--ink:#192a39;--muted:#526474;--faint:#7a8b97;--rule:#dce1df;--brass:#d8b878;--brass-ink:#76591f;--brass-wash:#f3ead4;--signal:#227f70;--alert:#a24d3a;--r:14px;--display:'Manrope','DM Sans',system-ui,sans-serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100dvh;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans);padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:var(--night);color:#eef1f0}
+.top h1{font:700 17px/1.2 var(--display);letter-spacing:-.01em}
+.top small{display:block;font-size:12px;color:#9fb2bd}
+.top-actions{display:flex;align-items:center;gap:8px}
+.sync-btn{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:9px;background:#ffffff12;color:#cfd9de;cursor:pointer}
+.sync-btn svg{width:17px;height:17px}
+.sync-btn:active{transform:scale(.94)}
+.sync-btn.busy svg{animation:sync-spin .8s linear infinite}
+@keyframes sync-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sync-btn.busy svg{animation-duration:2.4s}}
+.mode{flex:none;padding:4px 10px;border-radius:99px;font:600 11.5px var(--display);background:#d8b87826;color:var(--brass)}
+.mode.live{background:#50bba526;color:#7fd8c3}
+main{max-width:960px;margin:0 auto;padding:18px 16px}
+.view[hidden]{display:none}
+h2{font:600 20px/1.25 var(--display);letter-spacing:-.02em;margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:18px}
+.card+.card{margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:grid;gap:5px}
+.field.full{grid-column:1/-1}
+.field span{font:600 13px var(--display);color:var(--muted)}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #c8d0cd;border-radius:10px;background:#fff;font-size:16px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid #2a8f7e;outline-offset:1px}
+.seg{display:flex;gap:6px}
+.seg label{flex:1}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #c8d0cd;border-radius:10px;font:600 15px var(--display);background:#fff}
+.seg input:checked+span{background:var(--night);border-color:var(--night);color:#fff}
+.seg input:focus-visible+span{outline:2px solid #2a8f7e;outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--night);color:#fff;font:600 15px var(--display);cursor:pointer}
+.btn.block{width:100%;margin-top:16px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.btn.small{min-height:36px;padding:0 12px;font-size:13px}
+.btn:disabled{opacity:.6}
+.btn:active{transform:scale(.98)}
+.status{min-height:22px;margin-top:10px;font-size:14px}
+.status.ok{color:var(--signal)}.status.err{color:var(--alert)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters select{width:auto;min-height:40px;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:14px}
+.kpi b{display:block;font:600 24px/1.1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi span{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
+.chart-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px;font:600 15px var(--display)}
+.chart-title small{font:400 12.5px var(--sans);color:var(--faint)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:150px;padding-top:6px;border-bottom:1px solid var(--rule)}
+.bars i{flex:1;min-width:2px;max-width:28px;background:#2b6f8a;border-radius:3px 3px 0 0}
+.bars i:hover{background:var(--brass)}
+.axis{display:flex;justify-content:space-between;margin-top:6px;font-size:11.5px;color:var(--faint)}
+.hbars{display:grid;gap:9px}
+.hbar{display:grid;grid-template-columns:118px minmax(0,1fr) 58px;align-items:center;gap:10px;font-size:13.5px}
+.hbar .track{height:12px;border-radius:6px;background:#eef1ef;overflow:hidden}
+.hbar .fill{height:100%;border-radius:6px;background:var(--signal)}
+.hbar .fill.warn{background:var(--alert)}
+.hbar output{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pareto .fill{background:var(--brass)}
+.pareto .hbar{grid-template-columns:118px minmax(0,1fr) 96px}
+.hbar output{white-space:nowrap}
+.table{width:100%;border-collapse:collapse;font-size:13.5px}
+.table th,.table td{padding:9px 6px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+.table th{font:600 12px var(--display);color:var(--muted)}
+.table td.n{text-align:right;font-variant-numeric:tabular-nums}
+.del{border:0;background:none;color:var(--alert);font-size:13px;cursor:pointer;padding:4px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--rule)}
+.tabs button{display:grid;justify-items:center;gap:2px;padding:6px 2px;border:0;border-radius:10px;background:none;font:600 11.5px var(--display);color:var(--faint);cursor:pointer}
+.tabs button svg{width:22px;height:22px}
+.tabs button[aria-selected=true]{color:var(--ink);background:#f1efe8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(min-width:760px){.tabs{left:50%;right:auto;bottom:14px;width:440px;transform:translateX(-50%);border:1px solid var(--rule);border-radius:16px;box-shadow:0 12px 30px -16px #0b152366}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hbar{grid-template-columns:96px minmax(0,1fr) 50px;font-size:12.5px}.pareto .hbar{grid-template-columns:92px minmax(0,1fr) 86px}.table .hide-s{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Registro de turno</h1><small id="sync">Planta ESS · prototipo</small></div>
+  <div class="top-actions"><button type="button" class="sync-btn" id="sync-btn" aria-label="Actualizar datos" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></button><span class="mode" id="mode">Local</span></div>
+</header>
+<main>
+  <section class="view" id="v-registrar" aria-labelledby="h-registrar">
+    <h2 id="h-registrar">Nuevo registro</h2>
+    <form class="card" id="form" novalidate>
+      <div class="grid">
+        <label class="field"><span>Fecha</span><input type="date" name="fecha" required></label>
+        <div class="field"><span>Turno</span><div class="seg" role="radiogroup" aria-label="Turno">
+          <label><input type="radio" name="turno" value="A" checked><span>A</span></label>
+          <label><input type="radio" name="turno" value="B"><span>B</span></label>
+          <label><input type="radio" name="turno" value="C"><span>C</span></label>
+        </div></div>
+        <label class="field full"><span>Máquina</span><select name="maquina" required></select></label>
+        <label class="field"><span>Producción (kg)</span><input type="number" name="produccion_kg" inputmode="decimal" min="0" step="0.1" required></label>
+        <label class="field"><span>Merma (kg)</span><input type="number" name="merma_kg" inputmode="decimal" min="0" step="0.1" value="0"></label>
+        <label class="field"><span>Detención (min)</span><input type="number" name="detencion_min" inputmode="numeric" min="0" max="1440" step="1" value="0"></label>
+        <label class="field"><span>Causa principal</span><select name="causa"></select></label>
+        <label class="field full"><span>Observación <i style="font-weight:400">opcional</i></span><textarea name="observacion" maxlength="500"></textarea></label>
+      </div>
+      <button class="btn block" type="submit">Guardar registro</button>
+      <p class="status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section class="view" id="v-analisis" aria-labelledby="h-analisis" hidden>
+    <h2 id="h-analisis">Análisis</h2>
+    <div class="filters">
+      <label><span class="sr">Periodo</span><select id="f-dias"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="0">Todo</option></select></label>
+      <label><span class="sr">Máquina</span><select id="f-maq"><option value="">Todas las máquinas</option></select></label>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card"><div class="chart-title">Producción diaria <small id="prod-note"></small></div><div class="bars" id="c-dias" role="img"></div><div class="axis" id="c-dias-axis"></div></div>
+    <div class="card"><div class="chart-title">Merma por máquina <small>% sobre material procesado</small></div><div class="hbars" id="c-merma"></div></div>
+    <div class="card"><div class="chart-title">Detenciones por causa <small>minutos · Pareto</small></div><div class="hbars pareto" id="c-causas"></div></div>
+  </section>
+
+  <section class="view" id="v-registros" aria-labelledby="h-registros" hidden>
+    <h2 id="h-registros">Registros</h2>
+    <div class="card" style="padding:6px 12px;overflow-x:auto"><table class="table"><thead><tr><th>Fecha</th><th>T.</th><th>Máquina</th><th class="n">Prod. kg</th><th class="n hide-s">Merma</th><th class="n hide-s">Det. min</th><th><span class="sr">Acciones</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <button class="btn ghost small" id="export" type="button" style="margin-top:12px">Descargar CSV</button>
+  </section>
+
+  <section class="view" id="v-ajustes" aria-labelledby="h-ajustes" hidden>
+    <h2 id="h-ajustes">Acceso</h2>
+    <div class="card" id="auth-card">
+      <p id="conn-text" class="note" style="margin:0 0 12px"></p>
+      <form id="auth" novalidate hidden>
+        <div class="grid">
+          <label class="field full"><span>Correo</span><input type="email" name="email" autocomplete="username" required></label>
+          <label class="field full"><span>Contraseña</span><input type="password" name="password" autocomplete="current-password" minlength="8" required></label>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" type="submit" data-act="login">Entrar</button><button class="btn ghost" type="submit" data-act="signup">Crear cuenta</button></div>
+      </form>
+      <div id="live-actions" hidden><button class="btn ghost small" id="seed-live" type="button">Cargar 30 días de datos ficticios en Supabase</button> <button class="btn ghost small" id="logout" type="button" style="margin-top:10px">Cerrar sesión</button></div>
+      <p class="status" id="auth-status" role="status" aria-live="polite"></p>
+    </div>
+    <details class="card"><summary style="font:600 14px var(--display);cursor:pointer">Proyecto Supabase</summary>
+      <form id="cfg" novalidate style="margin-top:12px"><div class="grid">
+        <label class="field full"><span>URL del proyecto</span><input name="url" inputmode="url" autocomplete="off" spellcheck="false"></label>
+        <label class="field full"><span>Clave publicable (anon / sb_publishable)</span><input name="key" autocomplete="off" spellcheck="false"></label>
+      </div><button class="btn ghost small" type="submit" style="margin-top:12px">Guardar</button></form>
+      <p class="note">La clave publicable es pública por diseño; los datos quedan protegidos por la sesión y las reglas de seguridad (RLS) de la tabla.</p>
+    </details>
+    <div class="card"><p class="note" style="margin:0">Sin sesión, los registros se guardan solo en este dispositivo.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"><button class="btn ghost small" id="seed-local" type="button">Cargar datos de ejemplo</button><button class="btn ghost small" id="reset-demo" type="button">Borrar registros de este dispositivo</button></div></div>
+  </section>
+</main>
+
+<nav class="tabs" role="tablist" aria-label="Secciones">
+  <button role="tab" aria-selected="true" data-view="registrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Registrar</button>
+  <button role="tab" aria-selected="false" data-view="analisis"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16M8 14l4-5 4 3 5-8"/></svg>Análisis</button>
+  <button role="tab" aria-selected="false" data-view="registros"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Registros</button>
+  <button role="tab" aria-selected="false" data-view="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Cuenta</button>
+</nav>
+
+<script>
+(() => {
+  'use strict';
+  const DEFAULT = {url: '', key: ''};
+  const TABLE = 'lab_registros';
+  // Local (no-session) records start empty; v2 drops the sample data earlier versions preloaded on the device.
+  // ?demo=1 is the public demo linked from essmor.com: fictional data on this device only, never Supabase.
+  const DEMO = new URLSearchParams(location.search).has('demo');
+  const DEMO_KEY = DEMO ? 'ess-lab-public-demo' : 'ess-lab-local-v2';
+  try {localStorage.removeItem('ess-lab-demo');} catch {}
+  const MAQUINAS = ['Reaserradora 1', 'Cepilladora 1', 'Cepilladora 2', 'Moldurera 2', 'Finger-joint 1', 'Laminadora MLC'];
+  const CAUSAS = ['Sin detención', 'Cambio de formato', 'Mantención', 'Falta de material', 'Falla eléctrica', 'Calidad', 'Otro'];
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const store = {get: (k, d) => {try {return JSON.parse(localStorage.getItem(k)) ?? d;} catch {return d;}}, set: (k, v) => {try {localStorage.setItem(k, JSON.stringify(v));} catch {}}};
+  const nf = (v, d = 0) => Number(v).toLocaleString('es-CL', {minimumFractionDigits: d, maximumFractionDigits: d});
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+  // Fictional demo data: 30 days, three shifts, a deterministic seed so every device sees the same sample.
+  const seedDemo = () => {
+    let s = 20261102; const rnd = () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296;
+    const base = {'Reaserradora 1': 2400, 'Cepilladora 1': 1900, 'Cepilladora 2': 1750, 'Moldurera 2': 1300, 'Finger-joint 1': 950, 'Laminadora MLC': 1600};
+    const rows = [];
+    for (let d = 29; d >= 0; d--) {
+      const fecha = new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
+      for (const turno of ['A', 'B', 'C']) for (const maquina of MAQUINAS) {
+        if (rnd() < .35) continue;
+        const det = rnd() < .45 ? 0 : Math.round(10 + rnd() * 110);
+        const prod = Math.round(base[maquina] * (0.75 + rnd() * .4) * (1 - det / 600) * 10) / 10;
+        const mermaPct = (maquina === 'Finger-joint 1' ? .065 : maquina === 'Moldurera 2' ? .05 : .035) * (0.7 + rnd() * .7);
+        rows.push({id: 'demo-' + rows.length, fecha, turno, maquina, produccion_kg: prod, merma_kg: Math.round(prod * mermaPct * 10) / 10, detencion_min: det,
+          causa: det ? CAUSAS[1 + Math.floor(rnd() * 6)] : 'Sin detención', observacion: '', created_at: fecha + 'T0' + (turno === 'A' ? 8 : turno === 'B' ? 16 : 0) + ':00:00Z'});
+      }
+    }
+    return rows;
+  };
+
+  // Data layer: Supabase REST with the signed-in session, or local demo storage when there is no session.
+  const saved = store.get('ess-lab-config', {}) || {};
+  let cfg = {url: saved.url || DEFAULT.url, key: saved.key || DEFAULT.key};
+  // The session lives in memory only: each time the app is opened it asks for the access key again.
+  try {localStorage.removeItem('ess-lab-session');} catch {}
+  let session = null;
+  let rows = [];
+  const live = () => !!(cfg.url && cfg.key && session?.access_token);
+  const api = async (path, opts = {}) => {
+    const res = await fetch(cfg.url.replace(/\/$/, '') + path, {...opts, headers: {apikey: cfg.key, 'Content-Type': 'application/json', ...(session?.access_token ? {Authorization: 'Bearer ' + session.access_token} : {}), ...(opts.headers || {})}});
+    const text = await res.text(); const data = text ? JSON.parse(text) : null;
+    if (!res.ok) throw new Error(data?.msg || data?.message || data?.error_description || data?.error || 'Error ' + res.status);
+    return data;
+  };
+  const saveSession = s => {if (DEMO) return; session = s ? {...s, expires_at: s.expires_at || Math.floor(Date.now() / 1000) + (s.expires_in || 3600)} : null;};
+  const ensureFresh = async () => {
+    if (!session?.refresh_token || session.expires_at - 60 > Date.now() / 1000) return;
+    try {saveSession(await api('/auth/v1/token?grant_type=refresh_token', {method: 'POST', body: JSON.stringify({refresh_token: session.refresh_token})}));}
+    catch {saveSession(null);}
+  };
+  const data = {
+    async list() {
+      if (!live()) {rows = store.get(DEMO_KEY, null) || []; return;}
+      await ensureFresh();
+      if (!live()) return data.list();
+      rows = await api(`/rest/v1/${TABLE}?select=*&order=fecha.desc,created_at.desc&limit=2000`);
+    },
+    async add(row) {
+      const hadSession = !!session;
+      if (!DEMO) await ensureFresh();
+      if (hadSession && !live()) throw new Error('La sesión expiró. Vuelve a entrar en Cuenta.');
+      if (!live()) {rows.unshift({...row, id: 'local-' + Date.now(), created_at: new Date().toISOString()}); store.set(DEMO_KEY, rows); return;}
+      const [saved] = await api(`/rest/v1/${TABLE}`, {method: 'POST', headers: {Prefer: 'return=representation'}, body: JSON.stringify(row)});
+      rows.unshift(saved);
+    },
+    async remove(id) {
+      if (!live()) {rows = rows.filter(r => r.id !== id); store.set(DEMO_KEY, rows); return;}
+      await ensureFresh();
+      await api(`/rest/v1/${TABLE}?id=eq.${encodeURIComponent(id)}`, {method: 'DELETE'});
+      rows = rows.filter(r => r.id !== id);
+    }
+  };
+
+  // Navigation
+  // Sync: records saved elsewhere appear when opening Analisis/Registros, when the app returns to the
+  // foreground, or with the refresh button. Saving never waits for this: each record is posted at once.
+  let current = 'registrar', syncing = null;
+  const hhmm = () => new Date().toLocaleTimeString('es-CL', {hour: '2-digit', minute: '2-digit', hour12: false});
+  const refresh = () => {
+    if (DEMO || !live()) return Promise.resolve();
+    if (syncing) return syncing;
+    const btn = $('#sync-btn'); btn.classList.add('busy'); btn.disabled = true;
+    syncing = data.list()
+      .then(() => {$('#sync').textContent = 'Actualizado ' + hhmm(); if (current === 'analisis') renderAnalysis(); if (current === 'registros') renderRows();})
+      .catch(() => {$('#sync').textContent = 'Sin conexión · reintenta';})
+      .finally(() => {btn.classList.remove('busy'); btn.disabled = false; syncing = null;});
+    return syncing;
+  };
+  const show = view => {
+    current = view;
+    if (view === 'analisis' || view === 'registros') refresh();
+    $$('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === view)));
+    $$('.view').forEach(v => v.hidden = v.id !== 'v-' + view);
+    if (view === 'analisis') renderAnalysis(); if (view === 'registros') renderRows(); if (view === 'ajustes') renderAuth();
+    scrollTo(0, 0);
+  };
+  $$('.tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.view)));
+
+  const renderMode = () => {
+    const m = $('#mode');
+    m.textContent = DEMO ? 'Demo' : live() ? 'Supabase' : 'Local'; m.classList.toggle('live', live());
+    $('#sync-btn').hidden = DEMO || !live(); if (live() && !syncing && /prototipo/.test($('#sync').textContent)) $('#sync').textContent = 'Actualizado ' + hhmm();
+  };
+
+  // Form
+  const form = $('#form');
+  form.maquina.innerHTML = MAQUINAS.map(m => `<option>${esc(m)}</option>`).join('');
+  form.causa.innerHTML = CAUSAS.map(c => `<option>${esc(c)}</option>`).join('');
+  form.fecha.value = today();
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const st = $('#form-status'); st.className = 'status';
+    const prod = parseFloat(form.produccion_kg.value), merma = parseFloat(form.merma_kg.value || 0), det = parseInt(form.detencion_min.value || 0, 10);
+    if (!form.fecha.value || !(prod >= 0) || !(merma >= 0) || !(det >= 0 && det <= 1440)) {st.classList.add('err'); st.textContent = 'Revisa fecha, producción, merma y detención.'; return;}
+    const row = {fecha: form.fecha.value, turno: form.turno.value, maquina: form.maquina.value, produccion_kg: prod, merma_kg: merma, detencion_min: det,
+      causa: det ? (form.causa.value === 'Sin detención' ? 'Otro' : form.causa.value) : 'Sin detención', observacion: form.observacion.value.trim() || null};
+    const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+    try {await data.add(row); st.classList.add('ok'); st.textContent = `Guardado${live() ? ' en Supabase' : ''}: ${row.maquina}, turno ${row.turno}, ${nf(prod, 1)} kg.`;
+      form.produccion_kg.value = ''; form.merma_kg.value = 0; form.detencion_min.value = 0; form.causa.value = 'Sin detención'; form.observacion.value = '';}
+    catch (err) {st.classList.add('err'); st.textContent = 'No se pudo guardar: ' + err.message;}
+    finally {btn.disabled = false;}
+  });
+
+  // Analysis
+  $('#f-maq').innerHTML += MAQUINAS.map(m => `<option>${esc(m)}</option>`).join('');
+  ['#f-dias', '#f-maq'].forEach(s => $(s).addEventListener('change', renderAnalysis));
+  function filtered() {
+    const dias = +$('#f-dias').value, maq = $('#f-maq').value;
+    const from = dias ? new Date(Date.now() - (dias - 1) * 864e5).toISOString().slice(0, 10) : '';
+    return rows.filter(r => (!from || r.fecha >= from) && (!maq || r.maquina === maq));
+  }
+  function hbars(el, items, fmt, warnAt) {
+    const max = Math.max(...items.map(i => i.v), 0) || 1;
+    el.innerHTML = items.length ? items.map(i => `<div class="hbar"><span>${esc(i.k)}</span><div class="track"><div class="fill${warnAt != null && i.v >= warnAt ? ' warn' : ''}" style="width:${(i.v / max * 100).toFixed(1)}%"></div></div><output>${fmt(i)}</output></div>`).join('') : '<p class="empty">Sin datos en el periodo.</p>';
+  }
+  function renderAnalysis() {
+    const r = filtered();
+    const prod = r.reduce((a, x) => a + +x.produccion_kg, 0), merma = r.reduce((a, x) => a + +x.merma_kg, 0), det = r.reduce((a, x) => a + +x.detencion_min, 0);
+    const pct = prod + merma ? merma / (prod + merma) * 100 : 0;
+    $('#kpis').innerHTML = [[nf(prod / 1000, 1) + ' t', 'Producción'], [nf(pct, 2) + ' %', 'Merma'], [nf(det / 60, 1) + ' h', 'Detención'], [nf(r.length), 'Registros']].map(([v, l]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join('');
+    const byDay = {}; r.forEach(x => byDay[x.fecha] = (byDay[x.fecha] || 0) + +x.produccion_kg);
+    const days = Object.keys(byDay).sort(), max = Math.max(...Object.values(byDay), 0) || 1;
+    $('#c-dias').innerHTML = days.map(d => `<i style="height:${(byDay[d] / max * 100).toFixed(1)}%" title="${d}: ${nf(byDay[d] / 1000, 1)} t"></i>`).join('') || '<p class="empty" style="width:100%">Sin datos en el periodo.</p>';
+    $('#c-dias').setAttribute('aria-label', `Producción diaria, ${days.length} días, máximo ${nf(max / 1000, 1)} t`);
+    $('#c-dias-axis').innerHTML = days.length ? `<span>${days[0].slice(5)}</span><span>${days.at(-1).slice(5)}</span>` : '';
+    $('#prod-note').textContent = days.length ? `máx. ${nf(max / 1000, 1)} t/día` : '';
+    const byM = {}; r.forEach(x => {const m = byM[x.maquina] ||= {p: 0, s: 0}; m.p += +x.produccion_kg; m.s += +x.merma_kg;});
+    hbars($('#c-merma'), Object.entries(byM).map(([k, m]) => ({k, v: m.p + m.s ? m.s / (m.p + m.s) * 100 : 0})).sort((a, b) => b.v - a.v), i => nf(i.v, 1) + '%', 5);
+    const byC = {}; r.filter(x => +x.detencion_min > 0).forEach(x => byC[x.causa || 'Otro'] = (byC[x.causa || 'Otro'] || 0) + +x.detencion_min);
+    const causas = Object.entries(byC).map(([k, v]) => ({k, v})).sort((a, b) => b.v - a.v), total = causas.reduce((a, c) => a + c.v, 0);
+    let acc = 0; causas.forEach(c => {acc += c.v; c.cum = total ? acc / total * 100 : 0;});
+    hbars($('#c-causas'), causas, i => `${nf(i.v)} · ${nf(i.cum)}%`);
+  }
+
+  // Records
+  function renderRows() {
+    $('#rows').innerHTML = rows.slice(0, 200).map(r => `<tr><td>${esc(r.fecha.slice(5))}</td><td>${esc(r.turno)}</td><td>${esc(r.maquina)}</td><td class="n">${nf(r.produccion_kg, 1)}</td><td class="n hide-s">${nf(r.merma_kg, 1)}</td><td class="n hide-s">${nf(r.detencion_min)}</td><td><button class="del" data-id="${esc(r.id)}" aria-label="Eliminar registro">Eliminar</button></td></tr>`).join('') || '<tr><td colspan="7" class="empty">Aún no hay registros.</td></tr>';
+  }
+  $('#rows').addEventListener('click', async e => {
+    const b = e.target.closest('.del'); if (!b || !confirm('¿Eliminar este registro?')) return;
+    try {await data.remove(b.dataset.id); renderRows();} catch (err) {alert('No se pudo eliminar: ' + err.message);}
+  });
+  $('#export').addEventListener('click', () => {
+    const cols = ['fecha', 'turno', 'maquina', 'produccion_kg', 'merma_kg', 'detencion_min', 'causa', 'observacion'];
+    const csv = [cols.join(';'), ...rows.map(r => cols.map(c => `"${String(r[c] ?? '').replace(/"/g, '""')}"`).join(';'))].join('\n');
+    const a = Object.assign(document.createElement('a'), {href: URL.createObjectURL(new Blob(['﻿' + csv], {type: 'text/csv'})), download: `registros-${today()}.csv`});
+    a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+
+  // Account and connection
+  const auth = $('#auth'), cfgForm = $('#cfg');
+  function renderAuth() {
+    cfgForm.url.value = cfg.url; cfgForm.key.value = cfg.key;
+    const on = live();
+    auth.hidden = on || !(cfg.url && cfg.key); $('#live-actions').hidden = !on;
+    $('#conn-text').textContent = !(cfg.url && cfg.key) ? 'Modo local: los registros se guardan en este dispositivo. Para sincronizar, configura tu propio proyecto Supabase (más abajo).'
+      : on ? 'Conectado. Cada registro se sube a Supabase al guardarlo.' : 'Inicia sesión para guardar en Supabase.';
+  }
+  auth.addEventListener('submit', async e => {
+    e.preventDefault();
+    const act = e.submitter?.dataset.act || 'login', st = $('#auth-status'); st.className = 'status';
+    if (!(cfg.url && cfg.key)) {st.classList.add('err'); st.textContent = 'Primero guarda la URL y la clave publicable del proyecto.'; return;}
+    const body = JSON.stringify({email: auth.email.value.trim(), password: auth.password.value});
+    try {
+      const res = await api(act === 'signup' ? '/auth/v1/signup' : '/auth/v1/token?grant_type=password', {method: 'POST', body});
+      if (res.access_token) {saveSession(res); auth.password.value = ''; st.classList.add('ok'); st.textContent = 'Sesión iniciada.'; await data.list(); renderMode(); renderAuth();}
+      else {st.classList.add('ok'); st.textContent = 'Cuenta creada. Revisa tu correo para confirmarla y luego entra.';}
+    } catch (err) {st.classList.add('err'); st.textContent = err.message;}
+  });
+  $('#seed-live').addEventListener('click', async () => {
+    if (!live() || !confirm('¿Cargar 30 días de registros ficticios en tu tabla de Supabase?')) return;
+    const st = $('#auth-status'); st.className = 'status';
+    try {
+      await ensureFresh();
+      const batch = seedDemo().map(({id, created_at, ...r}) => r);
+      for (let i = 0; i < batch.length; i += 200) await api(`/rest/v1/${TABLE}`, {method: 'POST', headers: {Prefer: 'return=minimal'}, body: JSON.stringify(batch.slice(i, i + 200))});
+      await data.list(); st.classList.add('ok'); st.textContent = `Cargados ${batch.length} registros ficticios.`;
+    } catch (err) {st.classList.add('err'); st.textContent = 'No se pudieron cargar: ' + err.message;}
+  });
+  $('#logout').addEventListener('click', async () => {try {await api('/auth/v1/logout', {method: 'POST'});} catch {} saveSession(null); await data.list(); renderMode(); renderAuth();});
+  cfgForm.addEventListener('submit', e => {e.preventDefault(); cfg = {url: cfgForm.url.value.trim() || DEFAULT.url, key: cfgForm.key.value.trim()}; store.set('ess-lab-config', cfg); renderMode(); renderAuth(); $('#auth-status').className = 'status ok'; $('#auth-status').textContent = 'Proyecto guardado.';});
+  $('#reset-demo').addEventListener('click', async () => {if (!confirm('¿Borrar todos los registros guardados en este dispositivo?')) return; store.set(DEMO_KEY, []); if (!live()) await data.list();});
+  $('#seed-local').addEventListener('click', async () => {if (!confirm('¿Cargar 30 días de datos ficticios de ejemplo en este dispositivo?')) return; store.set(DEMO_KEY, seedDemo()); if (!live()) await data.list();});
+
+  // Keep the session alive when the app comes back to the foreground.
+  if (!DEMO) {
+    document.addEventListener('visibilitychange', () => {if (!document.hidden) ensureFresh().then(() => {renderMode(); refresh();});});
+    $('#sync-btn').addEventListener('click', refresh);
+  }
+  if (DEMO) {
+    $('#auth-card').hidden = true; $('#v-ajustes details').hidden = true; $('#h-ajustes').textContent = 'Demo';
+    if (!(store.get(DEMO_KEY, []) || []).length) store.set(DEMO_KEY, seedDemo());
+  }
+  data.list().catch(err => {$('#form-status').className = 'status err'; $('#form-status').textContent = 'No se pudieron cargar los registros: ' + err.message;}).finally(() => {renderMode(); renderAuth();});
+})();
+</script>
+</body>
+</html>

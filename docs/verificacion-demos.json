@@ -1,0 +1,187 @@
+{
+  "almacen": {
+    "activeScriptBlocks": 5,
+    "syntax": "valid",
+    "documentRoots": {
+      "html": 1,
+      "head": 1,
+      "body": 1
+    },
+    "duplicateIds": [],
+    "sizeBytes": 814968,
+    "sha256": "240abc5900824e2054c7a604d95b798a573bc904e15cc4591323cb1e15350c5d"
+  },
+  "operaciones": {
+    "activeScriptBlocks": 4,
+    "syntax": "valid",
+    "documentRoots": {
+      "html": 1,
+      "head": 1,
+      "body": 1
+    },
+    "duplicateIds": [],
+    "sizeBytes": 3556419,
+    "sha256": "5a07c2bddf05ad64790b0f90bda247a3ab591eb99b7ce926d2118dbfdf23b0ea"
+  },
+  "preservedPipeline": [
+    {
+      "file": "tools/operaciones/pipeline/bit_analysis.py",
+      "sha256": "deece51ff632574cb14fa0e42be96f938ed34a344a9c2b49c577607f5db6b8e8"
+    },
+    {
+      "file": "tools/operaciones/pipeline/build_report.py",
+      "sha256": "6c99826a31d159b6a89c53a461acc83f025274b41a3f2945aeec0153d82541df"
+    },
+    {
+      "file": "tools/operaciones/pipeline/kanban.py",
+      "sha256": "851a14e00b4e4a90b603e58ecfad800e146ddbf7aaba7de4ac5cceb024c783bd"
+    },
+    {
+      "file": "tools/operaciones/pipeline/kgml.py",
+      "sha256": "b3b2e31b53402e717fe5277f922032eaddb5c0d7791c32ee56ec1a6b12928561"
+    },
+    {
+      "file": "tools/operaciones/pipeline/programa.py",
+      "sha256": "2034248a4efc8634075aabd600851441b724f260c25d761f5471a13495e3a035"
+    }
+  ],
+  "data": {
+    "operationPayloadIdenticalToCanonical": true,
+    "canonicalAndOriginalCatalogMatchDeliveredZip": true,
+    "skuCount": 162,
+    "warehouseCanonicalQuantitiesAndDatesMatch": true,
+    "catalogAndKgPerUnitFactorsPreserved": true,
+    "updatedLastProductionDates": 131,
+    "asOf": "09-10-2026",
+    "warehouseChannelMapping": {
+      "Stock bod 01": "KAN.b03",
+      "Stock bod 05": "KAN.b66",
+      "Stock otras bodegas": "KAN.bot"
+    },
+    "showcaseMetricsReconcile": true
+  },
+  "guards": {
+    "nativeConfirmPreserved": true,
+    "noSyntheticKgOrProgramFallback": true,
+    "importedBdrSeparated": true
+  },
+  "runtimeSimulation": {
+    "status": "passed",
+    "checks": [
+      "Valid historical import remains selected; absent KG, program history and BDR are not borrowed from the demo.",
+      "Embedded worker and all five embedded Python modules equal their editable sources byte for byte.",
+      "The embedded warehouse and final 3D line match their standalone input documents.",
+      "Worker success commits the replacement; cancellation, computation failure and storage failure retain the prior local report and dispose the worker.",
+      "First import does not reuse the synthetic program; subsequent imports may reuse only the previous imported program without its old tracking segment.",
+      "A newer warehouse Excel replaces stock, targets, categories and dates including zeros; follows update, over-allocated fixed positions are retained for review, and the imported source is persisted.",
+      "First access and an unowned empty workspace load the full wood scenario; recognized older demos migrate. Current/edited scenarios, explicit Excel/table/JSON imports, intentional imported zeros, unknown saved data and corrupt storage are preserved, with no double seeding on re-entry.",
+      "The explicit demo opens the same 162-SKU scenario in an isolated 3D map, preserves the prior workspace and raw saved bytes on exit; first-access loading persists the full scenario, which reopens without reseeding."
+    ],
+    "scope": "VM execution of extracted application branches with controlled adapters. Does not constitute visual/browser QA or live Pyodide/CDN validation."
+  },
+  "woodScenario": {
+    "status": "passed",
+    "assertions": 8209,
+    "checks": [
+      "The embedded scenario equals its reproducible Python source and explicitly identifies synthetic data and layout assumptions.",
+      "All 162 wood descriptions, machines, factors, stock channels and stock quantities reconcile with canonical operations data: 117 positive-stock SKU and 45 zero-stock SKU.",
+      "The six demo footprints match the operations plant, do not overlap, retain the 6 m and 7 m circulation strips, and support both the new lateral patio and legacy horizontal plans.",
+      "Every positive-stock SKU is assigned exactly once by whole pieces, all kilogram balances reconcile, and the quality-hold area remains empty without an invented condition diagnosis.",
+      "Actual patio placement keeps every drawn package within its assigned zone and clear of the aisle; all canonical products use solid wood profiles.",
+      "The actual numeric 3D scene builds with finite vertices and supported wood bundles inside their slots and clear of every circulation route; backup geometry/ownership survives validation, and covered/exterior totals preserve both modern and legacy semantics.",
+      "Actual product and bulk-allocation markup gives seven unique physical-area controls, one Nave 3 destination and no repeated preview rows; by-process assignment sends all polines to PH without losing stock.",
+      "The actual move-dialog handlers reject malformed input, convert 1.25 tonnes to 1250 kg independently of stale unit settings, and preserve total stock while transferring between exact locations."
+    ],
+    "scenario": {
+      "id": "maderas-demo-acopios-v1",
+      "version": 1,
+      "synthetic": true
+    },
+    "inventory": {
+      "skuCount": 162,
+      "positiveStockSku": 117,
+      "zeroStockSku": 45,
+      "totalKg": 817989.43,
+      "totalUnits": 92619,
+      "assignedKg": 817989.43
+    },
+    "geometry": {
+      "areas": {
+        "n1": {
+          "x": 86,
+          "z": -37,
+          "l": 52,
+          "d": 38
+        },
+        "n2": {
+          "x": 86,
+          "z": 9,
+          "l": 52,
+          "d": 42
+        },
+        "n3": {
+          "x": 139,
+          "z": -34,
+          "l": 42,
+          "d": 44
+        },
+        "am": {
+          "x": 139,
+          "z": 12,
+          "l": 42,
+          "d": 36
+        },
+        "patio": {
+          "x": 110,
+          "z": 50,
+          "l": 100,
+          "d": 26
+        },
+        "ox": {
+          "x": 182,
+          "z": 56,
+          "l": 22,
+          "d": 18
+        }
+      },
+      "patioZones": [
+        {
+          "id": "A",
+          "name": "Patio Cordillera · PC",
+          "x": 0,
+          "z": 0,
+          "l": 52,
+          "d": 26
+        },
+        {
+          "id": "B",
+          "name": "Patio Humedal · PH",
+          "x": 58,
+          "z": 0,
+          "l": 42,
+          "d": 26
+        }
+      ],
+      "patioAisle": {
+        "x0": 52,
+        "x1": 58,
+        "z0": 0,
+        "z1": 26
+      },
+      "placedPatioSku": 58,
+      "meshes": 285,
+      "bundles": 243,
+      "profiles": 1573,
+      "meshBoundsErrors": 0,
+      "supportErrors": 0
+    },
+    "limitations": [
+      "Controlled execution of generated functions; no real browser, canvas, WebGL rendering, touch interaction or FPS measurement.",
+      "Dimensions and stock distribution are a demonstration derived from the existing operations model, not a surveyed or certified storage layout."
+    ]
+  },
+  "limitations": [
+    "No browser or visual QA was performed.",
+    "Pyodide/CDN import and PDF export were not executed against a real browser/network."
+  ]
+}

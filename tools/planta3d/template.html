@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#0b1523">
+<meta name="description" content="Visor 3D de una planta maderera ficticia: patio de trozos, aserradero, secado, impregnación, remanufactura y despacho.">
+<title>__BRAND__ · Planta 3D (demo)</title>
+<script>if('__MODE__'==='line')document.documentElement.classList.add('line-frame');if('__MODE__'==='plant'&&new URLSearchParams(window.ESSMOR_QUERY || location.search).get('hero')==='1')document.documentElement.classList.add('hero-frame');</script>
+<style>
+__CSS__
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">__ESSMOR_BRAND_SYMBOL__</div>
+      <div class="brand-copy"><div class="brand-name">ESS<span class="brand-divider">/</span><span class="brand-product">PLANTA 3D</span></div><h1>__COMPANY__ · Planta maderera · exploración interactiva</h1></div>
+    </div>
+    <div class="top-actions">
+      <span class="demo-badge" title="Planta, máquinas y cifras ficticias">Demo · datos sintéticos</span>
+      <button id="tour-start" class="tour-launch" aria-pressed="false" aria-controls="tour-card" title="Iniciar recorrido guiado"><svg viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></svg><span class="buttontext">Recorrido guiado</span></button>
+      <button id="theme" aria-pressed="false" title="Cambiar la iluminación de la escena" aria-label="Cambiar la iluminación de la escena"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><span class="buttontext">Día</span></button>
+      <button id="solo" title="Ver únicamente el modelo" aria-label="Ver únicamente el modelo"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span class="buttontext">Solo modelo</span></button>
+      <button id="capture" title="Guardar una captura de la escena" aria-label="Guardar una captura de la escena"><svg viewBox="0 0 24 24"><path d="M4 7h4l2-3h4l2 3h4v14H4z"/><circle cx="12" cy="14" r="4"/></svg><span class="buttontext">Captura</span></button>
+      <button id="help-open" title="Ayuda del visor" aria-label="Abrir ayuda del visor"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.6 1.4c-.8 1-2.1 1.1-2.1 2.6m0 3h.01"/></svg><span class="buttontext">Ayuda</span></button>
+    </div>
+  </header>
+  <div class="navrow">
+    <nav class="location-nav" aria-label="Sectores de la planta">
+      <span class="nav-label">Explorar</span>
+      <button data-cam="all" aria-pressed="true"><svg class="area-overview" aria-hidden="true" viewBox="0 0 20 20"><path d="m3 6 7-3 7 3-7 3zM3 10l7 3 7-3M3 14l7 3 7-3"/></svg><span class="area-name">Planta completa</span></button>
+      <button data-cam="patio" aria-pressed="false"><span class="area-index" aria-hidden="true">01</span><span class="area-name">Patio de trozos</span></button>
+      <button data-cam="aserradero" aria-pressed="false"><span class="area-index" aria-hidden="true">02</span><span class="area-name">Aserradero</span></button>
+      <button data-cam="secado" aria-pressed="false"><span class="area-index" aria-hidden="true">03</span><span class="area-name">Secado</span></button>
+      <button data-cam="reman" aria-pressed="false"><span class="area-index" aria-hidden="true">04</span><span class="area-name">Remanufactura</span></button>
+      <button data-cam="imp" aria-pressed="false"><span class="area-index" aria-hidden="true">05</span><span class="area-name">Impregnación</span></button>
+      <button data-cam="despacho" aria-pressed="false"><span class="area-index" aria-hidden="true">06</span><span class="area-name">Bodega y despacho</span></button>
+    </nav>
+    <div class="orientation-nav" role="group" aria-label="Orientación de la cámara">
+      <button data-orient="iso" aria-pressed="true" title="Vista en perspectiva"><svg viewBox="0 0 20 20"><path d="m3 6 7-4 7 4v8l-7 4-7-4zM3 6l7 4 7-4M10 10v8"/></svg>Perspectiva</button>
+      <button data-orient="top" aria-pressed="false" title="Vista superior"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="1"/><path d="M3 10h14M10 3v14"/></svg>Superior</button>
+      <button data-orient="front" aria-pressed="false" title="Vista desde el sur">Frontal</button>
+      <button data-orient="end" aria-pressed="false" title="Vista desde el oriente">Lateral</button>
+    </div>
+    <button id="details-toggle" aria-expanded="false" aria-controls="side-panel" title="Mostrar la ficha y las capas"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16m3-11h1m-1 4h1"/></svg><span class="buttontext">Ficha y capas</span></button>
+  </div>
+  <main class="workspace">
+    <section class="stage" aria-label="Modelo tridimensional de la planta maderera">
+      <div id="cw">
+        <div id="loading" class="loading" role="status"><span class="spinner" aria-hidden="true"></span><span class="loading-kicker">ESSMOR · EXPERIENCIA 3D</span><strong>Preparando la planta</strong><p>Un recorrido desde la materia prima hasta el despacho.</p></div>
+        <div id="labels" aria-label="Elementos del modelo"></div>
+        <div class="plan-axes">N ↑ · 1 unidad = 1 m</div>
+        <div id="hud" class="hud">x — · z — m</div>
+        <div class="scale-wrap" aria-label="Escala visual de referencia"><div id="scale-bar"></div><span id="scale-text">20 m</span></div>
+        <div id="helpHint" class="help-hint"><span class="desktop-help">Arrastrar: girar · Rueda: zoom<br>Botón derecho o Mayús: desplazar</span><span class="mobile-help">Un dedo: girar<br>Dos dedos: acercar y desplazar</span></div>
+        <section id="tour-card" class="tour-card" hidden aria-label="Recorrido guiado">
+          <div class="tour-topline"><svg class="tour-emblem" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 17c7 0 3-10 10-10h8"/><circle cx="3" cy="17" r="2"/><circle cx="21" cy="7" r="2"/></svg><span class="tour-kicker">El recorrido de la madera</span><span id="tour-index">01 / 06</span><button id="tour-close" aria-label="Cerrar recorrido" title="Cerrar recorrido"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+          <div class="tour-copyblock" aria-live="polite" aria-atomic="true"><h2 id="tour-name"></h2><p id="tour-copy"></p></div>
+          <div class="tour-bottomline"><div id="tour-dots" class="tour-dots" aria-label="Etapas del recorrido"></div><div class="tour-controls"><button id="tour-prev" aria-label="Etapa anterior" title="Etapa anterior"><svg viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button id="tour-play" aria-pressed="true" aria-label="Pausar recorrido" title="Pausar recorrido"><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12"/></svg></button><button id="tour-next" aria-label="Etapa siguiente" title="Etapa siguiente"><svg viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div></div>
+          <div class="tour-timeline" aria-hidden="true"><i id="tour-progress"></i></div>
+        </section>
+      </div>
+    </section>
+    <aside id="side-panel" aria-label="Ficha de selección y capas del modelo">
+      <div class="panel-heading"><span class="eyebrow">Contexto operativo</span><span class="panel-index" id="panel-index">3D / 00</span></div>
+      <div id="info" aria-live="polite" aria-atomic="true"></div>
+      <div class="selection-actions">
+        <button id="focus-selection" disabled title="Acercar a la selección"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><circle cx="12" cy="12" r="3"/></svg>Acercar</button>
+        <button id="isolate" aria-pressed="false" disabled title="Aislar la selección"><svg viewBox="0 0 24 24"><path d="m5 8 7-4 7 4v8l-7 4-7-4zM5 8l7 4 7-4M12 12v8"/></svg>Aislar</button>
+      </div>
+      <section class="panel-section" aria-labelledby="layers-title">
+        <span id="layers-title" class="section-title">Capas del modelo</span>
+        <div class="layer-grid">
+          <button id="t-walls" aria-pressed="true">Estructura</button>
+          <button id="t-roof" aria-pressed="false">Cubiertas</button>
+          <button id="t-lab" aria-pressed="true">Etiquetas</button>
+          <button id="t-grid" aria-pressed="false">Grilla 5 m</button>
+          <button id="t-flow" aria-pressed="true">Flujo de madera</button>
+          <button id="t-veh" aria-pressed="true">Vehículos</button>
+        </div>
+        <div class="flow-legend" id="flow-legend"></div>
+      </section>
+      <section class="panel-section" aria-labelledby="measure-title">
+        <span id="measure-title" class="section-title">Distancias en planta</span>
+        <div class="measure-actions">
+          <button id="t-meas" class="tool" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m4 15 11-11 5 5L9 20zM12 7l2 2m-5 1 2 2m-5 1 2 2"/></svg>Medir distancia</button>
+          <button id="clr" title="Borrar las mediciones">Borrar</button>
+        </div>
+        <p class="measure-caption">Active la herramienta y marque dos puntos sobre el suelo.</p>
+        <div id="measlist" aria-live="polite"></div>
+      </section>
+      <section class="panel-section minimap-wrap" aria-labelledby="map-title">
+        <div class="map-heading"><span id="map-title" class="section-title">Ubicación en planta</span><span>Vista superior</span></div>
+        <div id="minimap" aria-label="Mini mapa de la planta"></div>
+        <p class="minimap-note">Norte hacia arriba. Clic en un sector para ir.</p>
+      </section>
+    </aside>
+  </main>
+  <footer class="bottom">
+    <section id="stations-panel" class="stations-panel" hidden aria-label="Estaciones de la máquina seleccionada">
+      <div class="stations-heading"><strong id="stations-title">ESTACIONES DEL PROCESO</strong><button id="line-overview">Ver máquina completa</button></div>
+      <div id="station-chips" aria-label="Seleccionar una estación"></div>
+    </section>
+    <div class="playrow">
+      <div class="transport">
+        <button id="t-anim" class="primary" aria-pressed="true" title="Pausar o reanudar la animación"><svg id="play-icon" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg><span id="anim-text">Pausar proceso</span></button>
+        <button id="auto-rotate" aria-pressed="false" title="Activar o detener el giro de la cámara"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M20 12a8 8 0 0 0-14-5M4 12a8 8 0 0 0 14 5"/></svg><span class="buttontext">Giro 360°</span></button>
+        <label class="speed"><span class="speed-label">Velocidad</span><input id="speed" aria-label="Velocidad de la animación" type="range" min="0.25" max="3" step="0.25" value="1"><output id="speed-out" for="speed">1×</output></label>
+      </div>
+      <div class="machine-tools"><label for="machine-filter">Máquinas</label><select id="machine-filter" aria-label="Filtrar máquinas por sector"><option value="all">Todas</option><option value="aserradero">Aserradero</option><option value="secado">Secado</option><option value="reman">Remanufactura</option><option value="imp">Impregnación</option><option value="servicios">Servicios</option></select></div>
+    </div>
+    <nav id="ml" class="machlist" aria-label="Máquinas de la planta"></nav>
+    <div class="statusfoot"><span class="geometry"><strong>Escala 1:1 · metros</strong><i class="status-dot" aria-hidden="true"></i>Layout ilustrativo · planta ficticia</span><span class="right" id="foot-right">Seleccione una máquina para explorar sus indicadores</span></div>
+  </footer>
+</div>
+<div id="line-stage"></div>
+<div id="line-ctl" aria-hidden="true">
+  <button id="playBtn"><span id="playText">Pausar</span></button><button id="autoBtn" class="active"></button><button id="resetView"></button><button id="restoreUI"></button><button id="machineOnly"></button>
+  <button data-profile="round"></button><button data-profile="square"></button><button data-profile="rect" class="active"></button>
+</div>
+<button id="restore-ui" class="restore"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5M4 15v5h5M9 12h6"/></svg>Volver al visor</button>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<dialog id="help-dialog" aria-labelledby="help-title">
+  <div class="dialog-eyebrow">ESSMOR · EXPLORADOR INDUSTRIAL</div>
+  <h2 id="help-title">Recorra la planta a su ritmo.</h2>
+  <div class="help-grid">
+    <div class="help-item"><b>Girar y acercar</b><span>Arrastre para girar; use la rueda para hacer zoom. En pantalla táctil, gire con un dedo y acerque con dos.</span></div>
+    <div class="help-item"><b>Desplazar la vista</b><span>Arrastre con el botón derecho o con Mayús presionada. En pantalla táctil, desplace con dos dedos.</span></div>
+    <div class="help-item"><b>Explorar una máquina</b><span>Seleccione una etiqueta, una tarjeta inferior o la máquina en la escena. La ficha muestra producción, OEE y merma del año; las estaciones enfocan cada parte del proceso.</span></div>
+    <div class="help-item"><b>Medir en planta</b><span>Active Medir distancia y marque dos puntos sobre el suelo. Las mediciones se expresan en metros.</span></div>
+  </div>
+  <p>El recorrido sigue a la madera: el trozo llega al patio, se descorteza y asierra, se seca en cámaras, se cepilla, moldura o lamina, y sale paquetizado a despacho. La capa <strong>Flujo de madera</strong> dibuja ese recorrido.</p>
+  <p class="help-note">Planta, layout y cifras ficticias generadas para demostración. Los indicadores de cada máquina provienen del mismo dataset sintético que alimenta las demos de Operaciones y Almacén.</p>
+  <form method="dialog" class="dialog-actions"><button id="help-close" class="primary">Entendido</button></form>
+</dialog>
+<script>
+__THREE__
+</script>
+<script>window.PLANT_MODE='__MODE__';window.PLANT_KPI=__KPI__;</script>
+<script>
+__ENGINE__
+</script>
+</body>
+</html>
